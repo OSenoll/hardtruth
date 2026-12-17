@@ -1,24 +1,48 @@
 # hardtruth
 
-**The hard truth about your indie app.** A Claude Code plugin that audits your indie product against a playbook from 207 founder interviews, and checks every plan you make against the stage you are in.
+**The hard truth about your indie app.** A Claude Code plugin that audits your product the way a blunt advisor would: which growth phase you are really in, whether you are actually marketing it, what App Review will reject, and how finished the app feels. Then it checks every plan you make against the stage you are in.
 
-The most common regret in those interviews: months of building before any marketing. A report after the fact does not stop that. hardtruth checks your plans while you make them.
+![hardtruth checking a plan in plan mode](docs/images/demo.png)
+
+The most common regret in 207 founder interviews: months of building before any marketing. A report after the fact does not stop that. hardtruth checks your plans while you make them.
 
 ## What it does
 
-- **`/hardtruth:audit`**: reads your repo first (git history, billing, analytics, onboarding, review prompt), asks only what the code cannot show (at most 6 questions), then places you in one of 9 phases and writes a blunt report: doing right, doing wrong (worst first), channel fit, onboarding and paywall checklist, the 3 actions for the next 14 days, kill or keep. Every judgment cites a rule or a phase. Then it offers to plan one fix in plan mode.
-- **Plan guard**: after your first audit, every plan Claude writes in plan mode gets a short check before you see it:
+| Command | What you get |
+| --- | --- |
+| `/hardtruth:audit` | The full audit: every module below in order, one report, one score. Start here. |
+| `/hardtruth:phase` | Your phase (0 to 8) against a playbook from 207 founder interviews: doing right, doing wrong, channel fit, the 3 actions for the next 14 days, kill or keep. |
+| `/hardtruth:growth` | Can this be marketed, and are you really marketing it? A marketability score, your real posting and user-talk numbers, the 3 most similar founder stories, and optional research on where your buyers gather. |
+| `/hardtruth:store-review` | App Store and Google Play rejection risks found in your code: account deletion, Sign in with Apple, in-app purchase, paywall wording, privacy manifest, permissions, target API level. 45 checks, each with a rule number and a fix. |
+| `/hardtruth:ios-quality` | 113 checks for how finished an iOS app feels: onboarding, permissions, notifications, paywall, accessibility, errors, performance, localization, system features. |
+| `/hardtruth:check` | Check any plan against your phase by hand. |
+| `/hardtruth:progress` | Compare your two latest audits: phase, numbers, and whether you did last time's actions. |
+| `/hardtruth:weekly` | Five numbers once a week, compared with last week and with your next phase gate. |
+| `/hardtruth:interview` | A user interview script built from what your audit could not answer. |
+| `/hardtruth:card` | A shareable image of your result: phase, score, module scores. No product details. |
 
-  ```
-  ## hardtruth check
-  Phase 3 (first 100 users). Does not fit.
-  This is colour polish while you have 23 users and no analytics (Phase 2, Rule 10).
-  Suggested change: spend the time on user talks and analytics first.
-  ```
+Every finding cites a rule, a phase, a guideline number or a benchmark, and says where it came from: `[repo]` (seen in your code), `[founder]` (you said it) or `[unknown]` (nobody knows yet, and how to find out). The audit reads your repo first and asks only what the code cannot show.
 
-  Bug fixes, refactors and tooling get one line: `## hardtruth check: skipped (not product direction)`. The guard never blocks you; you approve or edit the plan as usual.
-- **`/hardtruth:check`**: run the same check by hand on any plan.
-- **`/hardtruth:progress`**: compares your two latest audits: phase, metrics, and whether you did last time's actions.
+### The plan guard
+
+After your first audit, every plan Claude writes in plan mode gets a short check before you see it:
+
+```
+## hardtruth check
+Phase 3 (first 100 users). Does not fit.
+This is colour polish while you have 23 users and no analytics (Phase 2, Rule 10).
+Suggested change: spend the time on user talks and analytics first.
+```
+
+Bug fixes, refactors and tooling get one line: `## hardtruth check: skipped (not product direction)`. The guard never blocks you; you approve or edit the plan as usual.
+
+### The score card
+
+![a hardtruth score card](docs/images/card.png)
+
+## See it first
+
+[`examples/`](examples/) has real reports from runs on the sample apps in `tests/fixtures/`: a full audit of an iOS subscription app, a store review of an Android app, a growth report for a Chrome extension, and a phase report for a web app.
 
 ## Install
 
@@ -39,17 +63,21 @@ Then, in your product's repo: `/hardtruth:audit`.
 
 ### claude.ai
 
-Download `hardtruth-skill.zip` from the releases page (or build it with `sh scripts/build-skill-zip.sh`) and upload it as a skill in Claude's settings. On claude.ai there is no repo and no plan guard: the skill asks its questions, writes the report, checks plans you paste, and compares audits you paste.
+Download `hardtruth-skill.zip` from the [releases page](https://github.com/OSenoll/hardtruth/releases) (or build it with `sh scripts/build-skill-zip.sh`) and upload it as a skill in Claude's settings. On claude.ai there is no repo and no plan guard: share your code, config files, screenshots or store page, and the skill runs the same modules on what you share.
 
 ## What it saves
 
 ```
 .hardtruth/
-  audits/2026-12-14.md   # one report per audit, with a small front-matter block
-  config                 # optional: plan_guard=off
+  audits/2026-12-14.md                 # full and phase audits (the plan guard reads these)
+  reports/store-review-2026-12-14.md   # a module run on its own
+  interviews/2026-12-15.md             # interview scripts
+  weekly.csv                           # /hardtruth:weekly numbers
+  card.svg                             # /hardtruth:card
+  config                               # optional: plan_guard=off
 ```
 
-Commit `.hardtruth/` to keep your history, or add it to `.gitignore`. The plugin never edits `.gitignore` and writes nothing else in your project. The audit is read-only: no installs, no builds, no network calls to your product, and it does not read `.env` files.
+Commit `.hardtruth/` to keep your history, or add it to `.gitignore`. The plugin never edits `.gitignore` and writes nothing else in your project. Reports are written in the language you use with Claude; headings and IDs stay in English.
 
 ## How the plan guard works
 
@@ -58,26 +86,34 @@ Two hooks, so it works in the terminal and in headless runs:
 1. When Claude writes a plan file (under `.claude/plans/`), a `PostToolUse` hook asks it to add the `## hardtruth check` section before it shows the plan.
 2. A `PreToolUse` hook on `ExitPlanMode` is the safety net: if the plan still has no check section, it sends Claude back once to add it.
 
-Both stay silent when the project has no audit yet, when `plan_guard=off`, or when the plan already has the section. Details and test notes: [`docs/hook-verification.md`](docs/hook-verification.md), [`docs/test-runs.md`](docs/test-runs.md).
+Both stay silent when the project has no audit yet, when `plan_guard=off`, or when the plan already has the section. Details: [`docs/hook-verification.md`](docs/hook-verification.md), [`docs/test-runs.md`](docs/test-runs.md).
 
-## Privacy
+## Privacy and security
 
-Everything runs inside your normal Claude session. No server, no telemetry, no account.
+Everything runs inside your normal Claude session: no server, no telemetry, no account. The audit is read-only, never opens `.env` files, and makes no network calls; only `/hardtruth:growth` may search the web, and it asks first. What runs on your machine: [`SECURITY.md`](SECURITY.md).
 
-## Where the playbook comes from
+## Sources
 
-The full roadmap, with every story linked to its original video, is on the public roadmap page: https://claude.ai/artifact/5ZQt7bs4jHGnr7ffm6gYiN. Watch the founders themselves on the [Starter Story YouTube channel](https://www.youtube.com/@starterstory). Revenue numbers are founders' own claims.
+- **Playbook:** 207 [Starter Story](https://www.youtube.com/@starterstory) founder interviews, distilled into 12 rules, 9 phases, channel playbooks and 30 linked stories. The full roadmap with every story linked to its video: https://claude.ai/artifact/5ZQt7bs4jHGnr7ffm6gYiN. Revenue numbers are founders' own claims.
+- **Store review:** Apple's App Review Guidelines and Google Play's policies, read 2026-12-17, cited by number.
+- **iOS quality:** inspired by [A Best-in-Class iOS App](https://www.swiftjectivec.com/introducing-the-best-in-class-book) by Jordan Morgan, rewritten as checks in our own words. Buy the book.
+- **Benchmarks:** RevenueCat's State of Subscription Apps 2026 and other public reports, every number with its source.
+
+More links and templates (launch checklist, Product Hunt checklist, interview script): [`resources/`](resources/README.md).
 
 ## Development
 
 ```
 sh tests/plan-guard.test.sh
-sh tests/content.test.sh
+bash tests/content.test.sh
 sh tests/build.test.sh
+sh tests/repo.test.sh
+sh tests/modules.test.sh
+sh tests/card.test.sh
 claude plugin validate .
 ```
 
-`HARDTRUTH_PRIVATE_WORDS="word1|word2" sh tests/content.test.sh` also scans the repo for words that must never ship.
+`sh tests/e2e/run.sh` runs real audits on the fixture repos (it costs model tokens). How to propose a rule or add a module: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 MIT License.
 
