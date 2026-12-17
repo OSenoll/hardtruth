@@ -2,9 +2,9 @@
 
 **The hard truth about your indie app.** A Claude Code plugin that audits your product the way a blunt advisor would: which growth phase you are really in, whether you are actually marketing it, what App Review will reject, and how finished the app feels. Then it checks every plan you make against the stage you are in.
 
-![illustration: hardtruth checking a plan in plan mode](docs/images/demo.png)
+![animated illustration: hardtruth checking a plan in plan mode](docs/images/plan-guard.gif)
 
-*Illustration. The check text is from a real run on the sample web app in `tests/fixtures/toy-repo`.*
+*Animated illustration. The check text is from a real run on the sample web app in `tests/fixtures/toy-repo`.*
 
 The most common regret in 207 founder interviews: months of building before any marketing. A report after the fact does not stop that. hardtruth checks your plans while you make them.
 

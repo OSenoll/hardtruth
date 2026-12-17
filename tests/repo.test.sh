@@ -22,5 +22,11 @@ for t in plan-guard content build repo modules card; do
   grep -q "tests/$t.test.sh" "$ROOT/CONTRIBUTING.md" 2>/dev/null && ok "contributing lists $t" || ko "contributing lists $t" missing
 done
 
+# README opens with the animated plan guard demo, and every image it names exists
+grep -q 'docs/images/plan-guard.gif' "$ROOT/README.md" && ok readme_shows_gif || ko readme_shows_gif missing
+for img in $(grep -o 'docs/images/[A-Za-z0-9._-]*' "$ROOT/README.md"); do
+  [ -f "$ROOT/$img" ] && ok "image exists: $img" || ko "image exists: $img" missing
+done
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]
