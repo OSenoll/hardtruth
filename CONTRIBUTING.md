@@ -36,6 +36,8 @@ sh tests/plan-guard.test.sh
 bash tests/content.test.sh
 sh tests/build.test.sh
 sh tests/repo.test.sh
+sh tests/modules.test.sh
+sh tests/card.test.sh
 ```
 
 `tests/e2e/run.sh` runs real audits on the fixture repos. It costs model tokens, so CI does not run it.

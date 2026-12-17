@@ -6,12 +6,12 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT="$ROOT/dist/hardtruth"
 rm -rf "$OUT" "$ROOT/dist/hardtruth-skill.zip"
 mkdir -p "$OUT/references"
-cp "$ROOT/references/playbook.md" "$ROOT/references/evidence.md" "$ROOT/references/report-format.md" "$OUT/references/"
+for f in playbook evidence report-format growth store-review ios-quality benchmarks; do cp "$ROOT/references/$f.md" "$OUT/references/"; done
 
 cat > "$OUT/SKILL.md" <<'EOF'
 ---
 name: hardtruth
-description: Audit an indie product or startup against a playbook from 207 founder interviews, check a plan against the founder's stage, or compare two audits. Use when the user asks "am I on the right track", "audit my app / startup", "does this plan fit my stage", or "am I making progress".
+description: The hard truth about an indie product: growth phase from 207 founder interviews, marketability and marketing effort, App Store and Google Play rejection risk, iOS quality, plan checks and progress. Use when the user asks "am I on the right track", "audit my app / startup", "can this be marketed", "will this pass App Review", "is my iOS app polished", "does this plan fit my stage", or "am I making progress".
 ---
 
 # hardtruth
@@ -41,6 +41,20 @@ Phase <N> (<phase name>). <Fits | Does not fit | Partly fits>.
 <one-line reason citing (Rule N) or (Phase N)>
 Suggested change: <one concrete change, or "none">
 ```
+
+## Growth
+
+Use `references/growth.md`: judge marketability (G-1 to G-7) and marketing reality (G-8 to G-15) from what the user shared and their answers, match 3 stories from the playbook, give the verdict ("Market now", "Fix the product first" or "Keep going") and the 14-day list. Ask before any web search. Score it as "Module score" in `references/report-format.md` says.
+
+## Store review
+
+Use `references/store-review.md` on the code, config files (`app.json`, `Info.plist`, `AndroidManifest.xml`, Gradle files) or screenshots the user shares. Every finding needs a rule number and the file or screen it came from. Items that live only in App Store Connect or Play Console are `console`. Say it is a pre-check, not a promise of approval.
+
+## iOS quality
+
+Use `references/ios-quality.md` on the code or screenshots the user shares. A pattern match alone is never a pass; checks that need a device are `unknown` with how to test them.
+
+All three module modes write the report as "Module reports" in `references/report-format.md` says, in the user's language. Every number you compare with comes from `references/benchmarks.md`.
 
 ## Progress
 

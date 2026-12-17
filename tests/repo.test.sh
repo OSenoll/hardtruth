@@ -14,11 +14,11 @@ grep -q 'hooks/plan-guard.sh' "$ROOT/SECURITY.md" 2>/dev/null && ok security_nam
 grep -q -i 'network' "$ROOT/SECURITY.md" 2>/dev/null && ok security_states_network || ko security_states_network missing
 grep -q -i 'source' "$ROOT/.github/ISSUE_TEMPLATE/new-rule.md" 2>/dev/null && ok new_rule_asks_source || ko new_rule_asks_source missing
 grep -q '^## \[0.1.0\]' "$ROOT/CHANGELOG.md" 2>/dev/null && ok changelog_has_010 || ko changelog_has_010 missing
-for t in plan-guard content build repo; do
+for t in plan-guard content build repo modules card; do
   grep -q "tests/$t.test.sh" "$ROOT/.github/workflows/test.yml" 2>/dev/null && ok "ci runs $t" || ko "ci runs $t" missing
 done
 grep -q 'ubuntu-latest' "$ROOT/.github/workflows/test.yml" 2>/dev/null && grep -q 'macos-latest' "$ROOT/.github/workflows/test.yml" && ok ci_two_os || ko ci_two_os missing
-for t in plan-guard content build repo; do
+for t in plan-guard content build repo modules card; do
   grep -q "tests/$t.test.sh" "$ROOT/CONTRIBUTING.md" 2>/dev/null && ok "contributing lists $t" || ko "contributing lists $t" missing
 done
 

@@ -71,5 +71,18 @@ grep -q 'swiftjectivec.com' "$ROOT/references/ios-quality.md" 2>/dev/null && ok 
 grep -q -i 'own words' "$ROOT/references/ios-quality.md" 2>/dev/null && ok ios_quality_own_words || ko ios_quality_own_words missing
 grep -q -i 'store-review' "$ROOT/skills/ios-quality/SKILL.md" 2>/dev/null && ok ios_quality_points_to_store_review || ko ios_quality_points_to_store_review missing
 
+# phase, orchestrator, card, platforms
+skill phase
+skill audit
+skill card
+A="$ROOT/skills/audit/SKILL.md"
+for m in phase growth store-review ios-quality; do grep -q "skills/$m/SKILL.md" "$A" 2>/dev/null && ok "audit runs $m" || ko "audit runs $m" missing; done
+grep -q 'scores:' "$A" 2>/dev/null && ok audit_writes_scores || ko audit_writes_scores missing
+grep -q 'scripts/card.sh' "$ROOT/skills/card/SKILL.md" 2>/dev/null && ok card_skill_runs_script || ko card_skill_runs_script missing
+grep -q 'billingclient' "$ROOT/references/evidence.md" && ok evidence_android_billing || ko evidence_android_billing missing
+grep -q -i 'chrome extension\|manifest.json' "$ROOT/references/evidence.md" && ok evidence_extension || ko evidence_extension missing
+grep -q '^## Full audit' "$RF" && ok report_full_audit_section || ko report_full_audit_section missing
+grep -q 'Language' "$ROOT/skills/phase/SKILL.md" 2>/dev/null && ok phase_language_rule || ko phase_language_rule missing
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]

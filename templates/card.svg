@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#111418"/>
+  <text x="80" y="120" fill="#8b949e" font-family="Helvetica, Arial, sans-serif" font-size="34">hardtruth audit · {{DATE}}</text>
+  <text x="80" y="230" fill="#f0f3f6" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700">Phase {{PHASE}}</text>
+  <text x="80" y="295" fill="#c9d1d9" font-family="Helvetica, Arial, sans-serif" font-size="40">{{PHASE_NAME}}</text>
+  <text x="1120" y="300" text-anchor="end" fill="#f0f3f6" font-family="Helvetica, Arial, sans-serif" font-size="180" font-weight="700">{{SCORE}}</text>
+  <text x="1120" y="345" text-anchor="end" fill="#8b949e" font-family="Helvetica, Arial, sans-serif" font-size="30">score / 100</text>
+  <line x1="80" y1="400" x2="1120" y2="400" stroke="#30363d" stroke-width="2"/>
+  <text x="80" y="470" fill="#c9d1d9" font-family="Helvetica, Arial, sans-serif" font-size="36">{{GROWTH}}</text>
+  <text x="460" y="470" fill="#c9d1d9" font-family="Helvetica, Arial, sans-serif" font-size="36">{{STORE}}</text>
+  <text x="840" y="470" fill="#c9d1d9" font-family="Helvetica, Arial, sans-serif" font-size="36">{{QUALITY}}</text>
+  <text x="80" y="570" fill="#8b949e" font-family="Helvetica, Arial, sans-serif" font-size="28">Audited against 207 founder interviews · github.com/OSenoll/hardtruth</text>
+</svg>

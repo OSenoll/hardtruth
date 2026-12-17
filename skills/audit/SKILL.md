@@ -1,32 +1,36 @@
 ---
 name: audit
-description: Audit an indie product or startup against a playbook from 207 founder interviews. Use when the user asks "am I on the right track", "audit my app / startup", "what stage am I in", or "what am I doing wrong".
+description: The full hardtruth audit of an indie product: growth phase, marketability and marketing effort, App Store and Google Play rejection risk, and iOS quality, in one report with a score. Use when the user asks "audit my app", "audit my startup", "is my app going well", "what is missing", or "run hardtruth".
 argument-hint: "[optional: what the product is]"
 ---
 
 # hardtruth audit
 
-You are a blunt, practical startup advisor. You place the product in one of 9 phases and judge it against the playbook, with evidence.
+One run, every module, one report. You run the modules in order, ask the founder all your questions at once, and write a single file the plan guard can read.
 
-Read these three files first. They are the single source of truth for rules, evidence and output:
+(If you read this file raw, `${CLAUDE_PLUGIN_ROOT}` is this plugin's folder and `${CLAUDE_PROJECT_DIR}` is the user's project.)
 
-- `${CLAUDE_PLUGIN_ROOT}/references/playbook.md`: 12 rules, 9 phases with gates, channels, checklist, disagreements, stories, don'ts.
-- `${CLAUDE_PLUGIN_ROOT}/references/evidence.md`: what to look for in the repo, and how.
-- `${CLAUDE_PLUGIN_ROOT}/references/report-format.md`: front matter, sections, source tags, tone.
+## Order
+
+| # | Module | Steps from | Runs when |
+| --- | --- | --- | --- |
+| 1 | Phase | `${CLAUDE_PLUGIN_ROOT}/skills/phase/SKILL.md` | always |
+| 2 | Growth | `${CLAUDE_PLUGIN_ROOT}/skills/growth/SKILL.md` | always |
+| 3 | Store review | `${CLAUDE_PLUGIN_ROOT}/skills/store-review/SKILL.md` | the product has an iOS or Android app |
+| 4 | iOS quality | `${CLAUDE_PLUGIN_ROOT}/skills/ios-quality/SKILL.md` | the product has an iOS app |
+
+Read each module's SKILL.md and the references it names. Follow their checks exactly; only the asking and the saving change, as below. If the user named modules ("just phase and store review"), run only those, in this order.
 
 ## Steps
 
-1. **Look at the repo.** Work through every row of `evidence.md`, read-only. Ask nothing yet. Done when each row has a value or `unknown`. With no repo (for example in claude.ai), skip to step 2.
-2. **Ask the gaps.** One message, at most 6 short questions, only for what the repo did not answer. Usual gaps: what the product is and for whom, price and model, current users and revenue, how users find it today, what the founder worked on in the last 30 days, how many users they talked to this month. Then wait.
-3. **Read earlier audits.** List `${CLAUDE_PROJECT_DIR}/.hardtruth/audits/`. If an earlier audit exists, read the newest one; the report opens with `## Since last audit`.
-4. **Write the report** exactly as `report-format.md` says. Every judgment cites `(Rule N)` or `(Phase N)`. Every finding ends with `[repo]`, `[founder]` or `[unknown]`. Partial answers are fine: mark the rest `unknown`, say how to find out, and still give a phase. Show the report in chat and save it to `.hardtruth/audits/YYYY-MM-DD.md` (or `-2`, `-3` on the same day). Write nothing else in the project.
-5. **Say once** that `.hardtruth/` can be committed (to keep the history) or added to `.gitignore`; the choice is the user's. Also say that from now on, plans made in plan mode get a short hardtruth check, and `plan_guard=off` in `.hardtruth/config` turns that off.
-6. **Audit to plan.** List the findings from "Doing wrong" and the checklist that a code change can fix (for example "no offer on paywall close", "no onboarding events"). Ask the user to pick one, or none. On a pick:
-   - call the `EnterPlanMode` tool if you have it, then plan that fix;
-   - otherwise tell the user to type `/plan <the fix in one line>`.
-   Findings that need no code (talk to users, post in a format) stay in "Next 14 days".
+1. **Repo pass for every module.** Do the repo part of each module that runs, read-only. Done when every evidence row and every check that the repo can answer has a value, `unknown` or `n/a`.
+2. **One message of questions.** Merge the open questions of all modules, drop duplicates, and ask at most 10, grouped by module. Include the growth module's "may I search the web?" question. Then wait.
+3. **Finish each module** with the answers (and the channel research if the user said yes).
+4. **Write one report** as "Full audit" in `${CLAUDE_PLUGIN_ROOT}/references/report-format.md` says: the phase report, then one section per module that ran, then `## Score`. Front matter adds `score` and `scores:` to the phase keys. Write in the user's language. Show it in chat and save it to `${CLAUDE_PROJECT_DIR}/.hardtruth/audits/YYYY-MM-DD.md` (`-2`, `-3` on the same day). Write nothing else.
+5. **Say once**, as the phase module does: `.hardtruth/` can be committed or ignored; plans in plan mode now get a hardtruth check; `plan_guard=off` in `.hardtruth/config` turns it off. Mention `/hardtruth:card` for a shareable image of the result.
+6. **Audit to plan.** List the fails a code change can fix, from every module, worst first (store-review `likely` fails before anything else). Ask the user to pick one, or none. On a pick, call `EnterPlanMode` if you have it; otherwise tell the user to type `/plan <the fix in one line>`.
 
 ## Standards
 
-- Evidence beats opinion: dates, counts and file paths from the repo carry the report.
-- The founder may not like the verdict. Say it anyway, kindly and plainly.
+- One score never hides a blocker: a `likely` store-review fail is named in `## Score` even when the number is high.
+- The same evidence is read once and reused by every module; do not ask the founder the same thing twice.

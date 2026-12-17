@@ -159,3 +159,10 @@ In a full audit, the front matter also gets `score` (the mean of the module scor
 ## Language
 
 Write the report in the language the user writes in. Keep headings, front matter keys, check IDs and source tags in English: other skills read them.
+
+## Full audit
+
+`/hardtruth:audit` writes one file in `.hardtruth/audits/` with the phase report and the module reports together.
+
+- Front matter: every phase key, plus `score` and `scores` (see "Module score"). A module that did not run is left out of `scores`.
+- Sections: the phase sections in their order (without the footer), then one section per module that ran, `## Growth`, `## Store review`, `## iOS quality`, each holding that module's `Score`, `Findings`, `Fix first` (and growth's `Verdict`) as `###` headings. Then `## Score`: the total, each module score, and every `likely` store-review fail by ID, even when the total is high. The footer line stays last.
