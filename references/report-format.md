@@ -119,3 +119,43 @@ Keep. Five weeks of real use is too early to judge. Recheck at 60 onboarding sta
 
 Unofficial. Distilled from 207 Starter Story interviews. Not affiliated with Starter Story.
 ```
+
+## Module reports
+
+A module (`growth`, `store-review`, `ios-quality`) run on its own saves its report to `.hardtruth/reports/<module>-YYYY-MM-DD.md` (same-day suffixes `-2`, `-3`) and shows it in chat. These files have no `phase` key, so the plan guard and `check` ignore them. When `/hardtruth:audit` runs a module, the module's text goes into the audit file instead, as its own section.
+
+Front matter of a module report:
+
+```
+---
+module: growth
+date: 2026-03-02
+score: 58
+top_fixes: ["Post 2 TikToks a day in one format", "Add a link to the app on the landing page", "Talk to 5 users this week"]
+---
+```
+
+- `module`: `growth`, `store-review` or `ios-quality`.
+- `score`: 0 to 100 by "Module score", or `unknown`.
+- `top_fixes`: exactly 3 short strings, worst problem first.
+
+Sections of a module report, in this order:
+
+1. `## Score`: the number and one line on what drives it.
+2. `## Findings`: one line per check that applies: `ID`, `pass` / `fail` / `unknown`, what you saw, the source tag, and for a fail the fix in one line. Fails first, worst first.
+3. `## Fix first`: the 3 fixes from `top_fixes`, each with how to verify it.
+4. The module's own extra section, if its reference names one (growth: `## Verdict`).
+
+## Module score
+
+Each check in a module reference has a weight: `must` = 3, `should` = 2, `nice` = 1 (store-review: `likely` = 3, `possible` = 2, `polish` = 1).
+
+- Skip checks that do not apply (for example Sign in with Apple when the app has no third-party login).
+- `score = round(100 × (sum of weights that pass) ÷ (sum of weights that pass or fail))`. Unknown checks are left out of both sums and listed.
+- When more than half the applying weight is `unknown`, the score is `unknown`: say which answers would settle it.
+
+In a full audit, the front matter also gets `score` (the mean of the module scores that are numbers, rounded) and `scores: {growth: 58, store_review: 81, ios_quality: unknown}`.
+
+## Language
+
+Write the report in the language the user writes in. Keep headings, front matter keys, check IDs and source tags in English: other skills read them.
