@@ -1,0 +1,46 @@
+#!/bin/sh
+# Real headless runs on the fixture repos. Costs model tokens: CI never runs it.
+# Usage: sh tests/e2e/run.sh [case...]   cases: ios-audit android-store ext-growth web-phase
+# Reports are copied to tests/e2e/out/<case>.md. Needs the `claude` CLI.
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+OUT="$ROOT/tests/e2e/out"; mkdir -p "$OUT"
+MODEL=${HARDTRUTH_E2E_MODEL:-sonnet}
+PASS=0; FAIL=0
+ok() { PASS=$((PASS+1)); echo "PASS $1"; }
+ko() { FAIL=$((FAIL+1)); echo "FAIL $1: $2"; }
+
+run() { # case fixture prompt
+  work=$(mktemp -d); cp -R "$ROOT/tests/fixtures/$2/." "$work/"
+  (cd "$work" && claude -p --plugin-dir "$ROOT" --model "$MODEL" --permission-mode acceptEdits "$3" > "$OUT/$1.log" 2>&1)
+  f=$(ls -t "$work"/.hardtruth/audits/*.md "$work"/.hardtruth/reports/*.md 2>/dev/null | head -n 1)
+  if [ -n "$f" ]; then cp "$f" "$OUT/$1.md"; ok "$1 wrote a report"; else ko "$1 wrote a report" "none in $work/.hardtruth"; fi
+  rm -rf "$work"
+}
+has() { grep -q -E "$3" "$OUT/$1.md" 2>/dev/null && ok "$1: $2" || ko "$1: $2" "pattern not found"; }
+
+cases=${*:-"ios-audit android-store ext-growth web-phase"}
+for c in $cases; do case "$c" in
+  ios-audit)
+    run ios-audit ios-sub-app "/hardtruth:audit Answers to your questions, since this run cannot reply: the buyer is adults 25-40 who scroll in bed and sleep late. Price 29.99 a year or 4.99 a month, 3-day trial. 140 users, 90 USD MRR, trial-to-paid unknown. Users find it through 2 TikToks a week, no fixed format. In the last 30 days I worked on new sound packs. I talked to 1 user this month. No ad spend. The 3-second version: a phone face-down next to a sleeping person, '11:02 pm, asleep'. Do not search the web. App Store Connect privacy URL: not set. Not in the Kids category."
+    has ios-audit "phase in front matter" '^phase: [0-9]'
+    has ios-audit "score in front matter" '^score: '
+    has ios-audit "Sign in with Apple risk" 'S-4\.8'
+    has ios-audit "account deletion risk" 'S-5\.1\.1v'
+    has ios-audit "restore risk" 'S-3\.1\.1-restore'
+    has ios-audit "growth section" '^## Growth' ;;
+  android-store)
+    run android-store android-app "/hardtruth:store-review Answers: it is an Android-only app, no account system, Pro is sold with Play Billing, no kids audience, Data safety form filled in last year."
+    has android-store "module front matter" '^module: store-review'
+    has android-store "target API risk" 'S-G-API'
+    has android-store "background location risk" 'S-G-PERM' ;;
+  ext-growth)
+    run ext-growth chrome-ext "/hardtruth:growth Answers: buyer is developers and researchers with 50+ tabs open. 600 installs, 14 paid unlocks. I posted once on Hacker News 3 months ago, nothing since. I talked to 0 users this month. No ads. The 3-second version: the memory number dropping from 4 GB to 900 MB. Do not search the web."
+    has ext-growth "module front matter" '^module: growth'
+    has ext-growth "verdict" 'Verdict' ;;
+  web-phase)
+    run web-phase toy-repo "/hardtruth:phase Answers: 23 paying users, 184 USD MRR, all from friends and one Reddit post. In the last 30 days I built dark mode and custom jar colors. I talked to 2 users. No analytics."
+    has web-phase "phase in front matter" '^phase: [0-9]' ;;
+  *) ko "$c" "unknown case" ;;
+esac; done
+echo "$PASS passed, $FAIL failed"
+[ "$FAIL" = 0 ]

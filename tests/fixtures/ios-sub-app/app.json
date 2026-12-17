@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "SleepTide",
+    "slug": "sleeptide",
+    "ios": {
+      "bundleIdentifier": "com.example.sleeptide",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Needs camera",
+        "UIBackgroundModes": ["audio", "location"]
+      }
+    },
+    "plugins": ["expo-router", "expo-notifications"]
+  }
+}

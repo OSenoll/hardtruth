@@ -37,5 +37,16 @@ sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1 && ko no_audit_fails "exit 0" ||
 p=$(proj); audit "$p" 2026-03-02.md 2026-03-02 3 '62<script>' '{growth: 58}'
 sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; grep -q '<script>' "$p/.hardtruth/card.svg" 2>/dev/null && ko escapes_values "raw tag" || ok escapes_values
 
+# a symlinked card.svg is replaced, never followed
+p=$(proj); audit "$p" 2026-03-02.md 2026-03-02 3 62 '{growth: 58}'; victim=$(mktemp); echo keep > "$victim"; ln -s "$victim" "$p/.hardtruth/card.svg"
+sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; [ "$(cat "$victim")" = keep ] && ok no_write_through_symlink || ko no_write_through_symlink "target overwritten"
+[ -L "$p/.hardtruth/card.svg" ] && ko card_replaces_link "still a link" || ok card_replaces_link
+# a symlinked .hardtruth folder is refused
+d=$(mktemp -d); real=$(proj); audit "$real" 2026-03-02.md 2026-03-02 3 62 '{growth: 58}'; ln -s "$real/.hardtruth" "$d/.hardtruth"
+sh "$ROOT/scripts/card.sh" "$d" >/dev/null 2>&1 && ko symlinked_dir_refused "exit 0" || ok symlinked_dir_refused
+# no temp file left in TMPDIR
+t=$(mktemp -d); p=$(proj); audit "$p" 2026-03-02.md 2026-03-02 3 62 '{growth: 58}'
+TMPDIR="$t" sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; [ -z "$(ls -A "$t")" ] && ok no_tmp_files || ko no_tmp_files "$(ls "$t")"
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]
