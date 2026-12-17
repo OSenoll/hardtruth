@@ -5,7 +5,7 @@
 
 | # | Run | Input | Key output | Result |
 |---|---|---|---|---|
-| 1 | Audit, real repo | A live iOS subscription app (Expo), first commit 2026-05-04, website scaffold 2026-11-22. Users, revenue, trial-to-paid not given. | Phase 3; "first commit is 2026-05-04, first public page is 2026-11-22 … 6.5 months" cited as Rule 1; metrics `unknown` in front matter; 8 findings with `[repo]`/`[founder]`/`[unknown]` tags; footer line. Cost about $0.52. | Pass |
+| 1 | Audit, real repo | A live iOS subscription app, about 6.5 months between first commit and first public page. Users, revenue, trial-to-paid not given. | Phase 3; the 6.5-month gap between first commit and first public page cited as Rule 1; metrics `unknown` in front matter; 8 findings with `[repo]`/`[founder]`/`[unknown]` tags; footer line. Cost about $0.52. | Pass |
 | 2 | Partial answers | Same run: 3 of the usual questions answered as "unknown". | Unknowns shown with how to find out (for example "check the billing dashboard"); a phase still given. | Pass |
 | 3 | Audit, toy repo without git | `tests/fixtures/toy-repo` copied to a temp folder (Next.js, Stripe, landing page, no `.git`). | `unknown (no git history)`; Stripe found; no analytics flagged; money-back guarantee matched to the "free trial" disagreement. Cost about $0.35. | Pass |
 | 4 | Plan guard, product plan | Toy repo after its audit: "plan a dark theme and custom jar colors". | `## hardtruth check` / `Phase 3 (first 100 users). Does not fit.` / colour polish while 23 users and no analytics (Phase 2 don't, Rule 10). | Pass |

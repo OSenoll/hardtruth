@@ -25,13 +25,13 @@ The most common regret in those interviews: months of building before any market
 In Claude Code (2.1.275 or later):
 
 ```
-/plugin install hardtruth --marketplace OWNER/hardtruth
+/plugin install hardtruth --marketplace OSenoll/hardtruth
 ```
 
 Or in two steps:
 
 ```
-/plugin marketplace add OWNER/hardtruth
+/plugin marketplace add OSenoll/hardtruth
 /plugin install hardtruth@hardtruth
 ```
 
