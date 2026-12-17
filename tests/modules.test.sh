@@ -63,5 +63,13 @@ for id in 'S-5.1.1v' 'S-4.8' 'S-3.1.1' 'S-3.1.2c' 'S-PM1' 'S-G-DS' 'S-G-API' 'S-
   grep -q "^| $id |" "$ROOT/references/store-review.md" 2>/dev/null && ok "store row $id" || ko "store row $id" missing
 done
 
+# ios-quality
+skill ios-quality
+heads references/ios-quality.md '## How to use' '## Limits'
+ids references/ios-quality.md Q 80
+grep -q 'swiftjectivec.com' "$ROOT/references/ios-quality.md" 2>/dev/null && ok ios_quality_credits_book || ko ios_quality_credits_book missing
+grep -q -i 'own words' "$ROOT/references/ios-quality.md" 2>/dev/null && ok ios_quality_own_words || ko ios_quality_own_words missing
+grep -q -i 'store-review' "$ROOT/skills/ios-quality/SKILL.md" 2>/dev/null && ok ios_quality_points_to_store_review || ko ios_quality_points_to_store_review missing
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]
