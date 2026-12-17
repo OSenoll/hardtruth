@@ -1,7 +1,7 @@
 {
-  "name": "amiright",
+  "name": "hardtruth",
   "version": "0.1.0",
-  "description": "Am I on the right track? Audit your indie product against 207 founder interviews, and check every plan against your stage.",
+  "description": "The hard truth about your indie app. Audit it against 207 founder interviews, and check every plan against your stage.",
   "license": "MIT",
   "keywords": ["startup", "indie", "audit", "planning"]
 }

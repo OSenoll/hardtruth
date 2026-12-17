@@ -17,9 +17,9 @@ for h in '## Rules' '## Phases' '## Channels' '## Onboarding and paywall checkli
 done
 n=$(sed -n '/^## Stories$/,/^## /p' "$PB" | grep -c 'https://www.youtube.com/watch?v=' || true)
 [ "$n" = 30 ] && ok thirty_story_links || ko thirty_story_links "found $n"
-# Private words come from outside the repo: AMIRIGHT_PRIVATE_WORDS="word1|word2"
-if [ -n "${AMIRIGHT_PRIVATE_WORDS:-}" ]; then
-  n=$(grep -c -i -E "$AMIRIGHT_PRIVATE_WORDS" "$PB" || true); [ "$n" = 0 ] && ok no_private_names || ko no_private_names "found $n"
+# Private words come from outside the repo: HARDTRUTH_PRIVATE_WORDS="word1|word2"
+if [ -n "${HARDTRUTH_PRIVATE_WORDS:-}" ]; then
+  n=$(grep -c -i -E "$HARDTRUTH_PRIVATE_WORDS" "$PB" || true); [ "$n" = 0 ] && ok no_private_names || ko no_private_names "found $n"
 fi
 n=$(LC_ALL=C grep -c -E $'\xc3[\xa7\xb6\xbc\x87\x96\x9c]|\xc4[\x9f\x9e\xb1\xb0]|\xc5[\x9f\x9e]' "$PB" || true); [ "$n" = 0 ] && ok no_turkish_chars || ko no_turkish_chars "found $n lines"
 head -n 10 "$PB" | grep -q "founders' own claims" && ok claims_note_on_top || ko claims_note_on_top missing
@@ -44,8 +44,8 @@ for tag in '\[repo\]' '\[founder\]' '\[unknown\]'; do
   grep -q "$tag" "$RF" 2>/dev/null && ok "source tag $tag" || ko "source tag $tag" missing
 done
 grep -q "Unofficial. Distilled from 207 Starter Story interviews. Not affiliated with Starter Story." "$RF" 2>/dev/null && ok report_footer || ko report_footer missing
-if [ -n "${AMIRIGHT_PRIVATE_WORDS:-}" ]; then
-  n=$(grep -r -c -i -E "$AMIRIGHT_PRIVATE_WORDS" "$ROOT" --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=dist 2>/dev/null | grep -v ':0$' | wc -l | tr -d ' ')
+if [ -n "${HARDTRUTH_PRIVATE_WORDS:-}" ]; then
+  n=$(grep -r -c -i -E "$HARDTRUTH_PRIVATE_WORDS" "$ROOT" --exclude-dir=.git --exclude-dir=.superpowers --exclude-dir=dist 2>/dev/null | grep -v ':0$' | wc -l | tr -d ' ')
   [ "$n" = 0 ] && ok no_private_words_in_repo || ko no_private_words_in_repo "$n files"
 fi
 

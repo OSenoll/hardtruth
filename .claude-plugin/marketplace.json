@@ -1,12 +1,12 @@
 {
-  "name": "amiright",
-  "description": "amiright: audit your indie product against 207 founder interviews, and check every plan against your stage.",
+  "name": "hardtruth",
+  "description": "hardtruth: audit your indie product against 207 founder interviews, and check every plan against your stage.",
   "owner": {
-    "name": "amiright"
+    "name": "hardtruth"
   },
   "plugins": [
     {
-      "name": "amiright",
+      "name": "hardtruth",
       "source": "./"
     }
   ]

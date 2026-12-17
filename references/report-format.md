@@ -1,10 +1,10 @@
 # Report format
 
-Every audit is saved to `.amiright/audits/YYYY-MM-DD.md` in the user's project (a second audit on the same day: `YYYY-MM-DD-2.md`, then `-3`). The same text is shown in chat.
+Every audit is saved to `.hardtruth/audits/YYYY-MM-DD.md` in the user's project (a second audit on the same day: `YYYY-MM-DD-2.md`, then `-3`). The same text is shown in chat.
 
 ## Newest audit
 
-A valid audit has `date` and `phase` in its front matter; skip any other file in `.amiright/audits/`. Order valid audits by `date`, then by suffix (no suffix counts as 1, then `-2`, `-3`). The last one is the newest. File names do not sort correctly on their own: `2026-03-02.md` sorts after `2026-03-02-2.md`.
+A valid audit has `date` and `phase` in its front matter; skip any other file in `.hardtruth/audits/`. Order valid audits by `date`, then by suffix (no suffix counts as 1, then `-2`, `-3`). The last one is the newest. File names do not sort correctly on their own: `2026-03-02.md` sorts after `2026-03-02-2.md`.
 
 ## Front matter
 

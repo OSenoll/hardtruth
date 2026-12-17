@@ -2,7 +2,7 @@
 
 What the audit looks for in the user's project before it asks anything. Every item is a hint, not proof. In the report, a finding that comes from here ends with `[repo]`.
 
-The audit is read-only. No installs, no builds, no network calls to the product, no file changes except under `.amiright/`.
+The audit is read-only. No installs, no builds, no network calls to the product, no file changes except under `.hardtruth/`.
 
 ## What to look for
 
