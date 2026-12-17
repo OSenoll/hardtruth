@@ -53,5 +53,15 @@ for u in developer.apple.com/app-store/review/guidelines developer.apple.com/des
   grep -q "$u" "$ROOT/resources/README.md" 2>/dev/null && ok "resource link $u" || ko "resource link $u" missing
 done
 
+# store-review
+skill store-review
+heads references/store-review.md '## Detect the stack' '## Apple App Store' '## Google Play' '## Quick sweeps' '## Limits'
+ids references/store-review.md S 35
+grep -q 'developer.apple.com/app-store/review/guidelines' "$ROOT/references/store-review.md" 2>/dev/null && ok store_cites_apple || ko store_cites_apple missing
+grep -q -i 'console' "$ROOT/references/store-review.md" 2>/dev/null && ok store_console_rule || ko store_console_rule missing
+for id in 'S-5.1.1v' 'S-4.8' 'S-3.1.1' 'S-3.1.2c' 'S-PM1' 'S-G-DS' 'S-G-API' 'S-G-BILL'; do
+  grep -q "^| $id |" "$ROOT/references/store-review.md" 2>/dev/null && ok "store row $id" || ko "store row $id" missing
+done
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]
