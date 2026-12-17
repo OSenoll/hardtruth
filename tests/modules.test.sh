@@ -40,5 +40,18 @@ skill interview
 grep -q '\.hardtruth/interviews/' "$ROOT/skills/interview/SKILL.md" 2>/dev/null && ok interview_path || ko interview_path missing
 grep -q -i 'past behavior\|past behaviour\|last time' "$ROOT/skills/interview/SKILL.md" 2>/dev/null && ok interview_past_behavior || ko interview_past_behavior missing
 
+# benchmarks, resources, templates
+B="$ROOT/references/benchmarks.md"
+heads references/benchmarks.md '## Mobile subscription funnel' '## Prices' '## Renewal and retention' '## Revenue milestones' '## Web SaaS' '## How to read these'
+grep -q 'revenuecat.com/state-of-subscription-apps' "$B" 2>/dev/null && ok benchmarks_cite_rc || ko benchmarks_cite_rc missing
+n=$(sed -n '/^## How to read these/,$!p' "$B" 2>/dev/null | grep -c -i 'unverified' || true); [ "$n" = 0 ] && ok benchmarks_no_unverified_rows || ko benchmarks_no_unverified_rows "found $n"
+grep -q -i '^Read on: 20' "$B" 2>/dev/null && ok benchmarks_read_date || ko benchmarks_read_date missing
+for f in resources/README.md templates/launch-checklist.md templates/product-hunt-checklist.md; do
+  [ -f "$ROOT/$f" ] && ok "file $f" || ko "file $f" missing
+done
+for u in developer.apple.com/app-store/review/guidelines developer.apple.com/design/human-interface-guidelines play.google.com/about/developer-content-policy swiftjectivec.com youtube.com/@starterstory; do
+  grep -q "$u" "$ROOT/resources/README.md" 2>/dev/null && ok "resource link $u" || ko "resource link $u" missing
+done
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]
