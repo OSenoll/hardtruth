@@ -14,3 +14,16 @@
 | 7 | Progress | An older audit (phase 2, 6 users) plus the toy audit. | Table of changes, older next actions marked done / not done, verdict "Moving: phase 2 to 3", analytics named as the open action. No file written. Cost about $0.19. | Pass |
 
 Not covered here: the PreToolUse deny path in an interactive session (see `hook-verification.md`) and the claude.ai skill zip upload.
+
+## Suite runs, 2026-12-17
+
+`sh tests/e2e/run.sh` (Claude Code 2.1.341, Sonnet, headless with `--plugin-dir` and `--add-dir` set to the plugin folder). 16 of 16 checks passed. The reports are in `examples/`.
+
+| Case | Command | Key output | Result |
+| --- | --- | --- | --- |
+| ios-audit | `/hardtruth:audit` on `ios-sub-app` | Phase 4, score 24 (growth 48, store review 15, iOS quality 8); 11 `likely` store fails named under the score, including S-4.8, S-5.1.1v, S-3.1.1-restore. | Pass |
+| android-store | `/hardtruth:store-review` on `android-app` | Score 33; S-G-API (target 34), S-G-PERM (background location, contacts); Data safety as `console`. | Pass |
+| ext-growth | `/hardtruth:growth` on `chrome-ext` | Module report with `## Verdict`; web search skipped as asked. | Pass |
+| web-phase | `/hardtruth:phase` on `toy-repo` | Phase in front matter, report in the playbook format. | Pass |
+
+A first attempt without `--add-dir` could not read the plugin's reference files under `claude -p`; the agent stopped and said so instead of inventing a report. The README now tells headless users to pass `--add-dir`.
