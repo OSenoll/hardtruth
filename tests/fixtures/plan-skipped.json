@@ -1,0 +1,1 @@
+{"session_id":"s1","cwd":"CWD_PLACEHOLDER","hook_event_name":"PreToolUse","tool_name":"ExitPlanMode","tool_use_id":"t1","tool_input":{"plan":"# Plan: fix README typo\n\n1. Fix the typo.\n\n## amiright check: skipped (not product direction)\n","filePath":"/tmp/plans/typo.md"}}

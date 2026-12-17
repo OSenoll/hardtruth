@@ -1,0 +1,7 @@
+{
+  "name": "amiright",
+  "version": "0.1.0",
+  "description": "Am I on the right track? Audit your indie product against 207 founder interviews, and check every plan against your stage.",
+  "license": "MIT",
+  "keywords": ["startup", "indie", "audit", "planning"]
+}
