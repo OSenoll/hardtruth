@@ -11,7 +11,7 @@ ko() { FAIL=$((FAIL+1)); echo "FAIL $1: $2"; }
 
 run() { # case fixture prompt
   work=$(mktemp -d); cp -R "$ROOT/tests/fixtures/$2/." "$work/"
-  (cd "$work" && claude -p --plugin-dir "$ROOT" --model "$MODEL" --permission-mode acceptEdits "$3" > "$OUT/$1.log" 2>&1)
+  (cd "$work" && claude -p --plugin-dir "$ROOT" --add-dir "$ROOT" --model "$MODEL" --permission-mode acceptEdits "$3" > "$OUT/$1.log" 2>&1)
   f=$(ls -t "$work"/.hardtruth/audits/*.md "$work"/.hardtruth/reports/*.md 2>/dev/null | head -n 1)
   if [ -n "$f" ]; then cp "$f" "$OUT/$1.md"; ok "$1 wrote a report"; else ko "$1 wrote a report" "none in $work/.hardtruth"; fi
   rm -rf "$work"

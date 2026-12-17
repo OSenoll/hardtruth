@@ -44,9 +44,32 @@ sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; [ "$(cat "$victim")" = keep ] &
 # a symlinked .hardtruth folder is refused
 d=$(mktemp -d); real=$(proj); audit "$real" 2026-03-02.md 2026-03-02 3 62 '{growth: 58}'; ln -s "$real/.hardtruth" "$d/.hardtruth"
 sh "$ROOT/scripts/card.sh" "$d" >/dev/null 2>&1 && ko symlinked_dir_refused "exit 0" || ok symlinked_dir_refused
-# no temp file left in TMPDIR
-t=$(mktemp -d); p=$(proj); audit "$p" 2026-03-02.md 2026-03-02 3 62 '{growth: 58}'
-TMPDIR="$t" sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; [ -z "$(ls -A "$t")" ] && ok no_tmp_files || ko no_tmp_files "$(ls "$t")"
+# no temp file left next to the card; the card is world-readable
+p=$(proj); audit "$p" 2026-03-02.md 2026-03-02 3 62 '{growth: 58}'
+sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; [ "$(ls -A "$p/.hardtruth" | tr '\n' ' ')" = "audits card.svg " ] && ok no_tmp_files || ko no_tmp_files "$(ls -A "$p/.hardtruth")"
+ls -l "$p/.hardtruth/card.svg" | grep -q '^-rw-r--r--' && ok card_mode_644 || ko card_mode_644 "$(ls -l "$p/.hardtruth/card.svg")"
+
+# only the leading number counts
+p=$(proj); printf -- '---\ndate: 2026-03-02\nphase: 3 (First 100 users)\nscore: 62/100\nscores: {growth: 58}\n---\n' > "$p/.hardtruth/audits/2026-03-02.md"
+sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; grep -q '>62<' "$p/.hardtruth/card.svg" 2>/dev/null && grep -q 'Phase 3<' "$p/.hardtruth/card.svg" && grep -q 'First 100 users' "$p/.hardtruth/card.svg" && ok leading_number_only || ko leading_number_only "$(grep -o 'Phase [0-9]*\|>[0-9]*<' "$p/.hardtruth/card.svg" | tr '\n' ' ')"
+# a module that ran with score unknown says unknown, not "not run"
+p=$(proj); audit "$p" 2026-03-02.md 2026-03-02 3 62 '{growth: 58, store_review: unknown}'
+sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; grep -q 'Store review unknown' "$p/.hardtruth/card.svg" 2>/dev/null && grep -q 'iOS quality not run' "$p/.hardtruth/card.svg" && ok unknown_vs_not_run || ko unknown_vs_not_run missing
+# scores as a YAML block
+p=$(proj); printf -- '---\ndate: 2026-03-02\nphase: 3\nscore: 62\nscores:\n  growth: 58\n  ios_quality: 47\n---\n' > "$p/.hardtruth/audits/2026-03-02.md"
+sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; grep -q 'Growth 58' "$p/.hardtruth/card.svg" 2>/dev/null && grep -q 'iOS quality 47' "$p/.hardtruth/card.svg" && ok scores_block_form || ko scores_block_form missing
+# CRLF front matter still reads
+p=$(proj); printf -- '---\r\ndate: 2026-03-02\r\nphase: 3\r\nscore: 62\r\n---\r\n' > "$p/.hardtruth/audits/2026-03-02.md"
+sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1 && grep -q '>62<' "$p/.hardtruth/card.svg" && ok crlf_front_matter || ko crlf_front_matter missing
+# a quoted date sorts like an unquoted one
+p=$(proj); printf -- '---\ndate: "2026-03-09"\nphase: 4\nscore: 90\n---\n' > "$p/.hardtruth/audits/2026-03-09.md"; audit "$p" 2026-03-02.md 2026-03-02 3 10 '{growth: 10}'
+sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; grep -q '>90<' "$p/.hardtruth/card.svg" 2>/dev/null && ok quoted_date_sorts || ko quoted_date_sorts "older audit won"
+# card.svg as a directory is refused
+p=$(proj); audit "$p" 2026-03-02.md 2026-03-02 3 62 '{growth: 58}'; mkdir "$p/.hardtruth/card.svg"
+sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1 && ko card_dir_refused "exit 0" || ok card_dir_refused
+# markup characters in the phase name source never reach the SVG raw
+p=$(proj); audit "$p" 2026-03-02.md 2026-03-02 '3<x/>' 62 '{growth: 58 & <b>}'
+sh "$ROOT/scripts/card.sh" "$p" >/dev/null 2>&1; grep -q '<x/>\|<b>\|& <' "$p/.hardtruth/card.svg" 2>/dev/null && ko escapes_markup "raw markup" || ok escapes_markup
 
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]

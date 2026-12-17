@@ -2,7 +2,9 @@
 
 **The hard truth about your indie app.** A Claude Code plugin that audits your product the way a blunt advisor would: which growth phase you are really in, whether you are actually marketing it, what App Review will reject, and how finished the app feels. Then it checks every plan you make against the stage you are in.
 
-![hardtruth checking a plan in plan mode](docs/images/demo.png)
+![illustration: hardtruth checking a plan in plan mode](docs/images/demo.png)
+
+*Illustration. The check text is from a real run on the sample web app in `tests/fixtures/toy-repo`.*
 
 The most common regret in 207 founder interviews: months of building before any marketing. A report after the fact does not stop that. hardtruth checks your plans while you make them.
 
@@ -13,7 +15,7 @@ The most common regret in 207 founder interviews: months of building before any 
 | `/hardtruth:audit` | The full audit: every module below in order, one report, one score. Start here. |
 | `/hardtruth:phase` | Your phase (0 to 8) against a playbook from 207 founder interviews: doing right, doing wrong, channel fit, the 3 actions for the next 14 days, kill or keep. |
 | `/hardtruth:growth` | Can this be marketed, and are you really marketing it? A marketability score, your real posting and user-talk numbers, the 3 most similar founder stories, and optional research on where your buyers gather. |
-| `/hardtruth:store-review` | App Store and Google Play rejection risks found in your code: account deletion, Sign in with Apple, in-app purchase, paywall wording, privacy manifest, permissions, target API level. 45 checks, each with a rule number and a fix. |
+| `/hardtruth:store-review` | App Store and Google Play rejection risks found in your code: account deletion, Sign in with Apple, in-app purchase, paywall wording, privacy manifest, permissions, target API level. 53 checks, each with a rule number and a fix. |
 | `/hardtruth:ios-quality` | 113 checks for how finished an iOS app feels: onboarding, permissions, notifications, paywall, accessibility, errors, performance, localization, system features. |
 | `/hardtruth:check` | Check any plan against your phase by hand. |
 | `/hardtruth:progress` | Compare your two latest audits: phase, numbers, and whether you did last time's actions. |
@@ -46,20 +48,14 @@ Bug fixes, refactors and tooling get one line: `## hardtruth check: skipped (not
 
 ## Install
 
-In Claude Code (2.1.275 or later):
-
-```
-/plugin install hardtruth --marketplace OSenoll/hardtruth
-```
-
-Or in two steps:
+In Claude Code:
 
 ```
 /plugin marketplace add OSenoll/hardtruth
 /plugin install hardtruth@hardtruth
 ```
 
-Then, in your product's repo: `/hardtruth:audit`.
+Then, in your product's repo: `/hardtruth:audit`. The first run may ask permission to read the plugin's own reference files (the playbook and checklists); allow it. In headless runs (`claude -p`), pass `--add-dir` with the plugin's folder.
 
 ### claude.ai
 
@@ -77,7 +73,7 @@ Download `hardtruth-skill.zip` from the [releases page](https://github.com/OSeno
   config                               # optional: plan_guard=off
 ```
 
-Commit `.hardtruth/` to keep your history, or add it to `.gitignore`. The plugin never edits `.gitignore` and writes nothing else in your project. Reports are written in the language you use with Claude; headings and IDs stay in English.
+Commit `.hardtruth/` to keep your history, or add it to `.gitignore`. The plugin never edits `.gitignore`. Outside `.hardtruth/` it writes one thing: the short `## hardtruth check` section it appends to a plan file in plan mode. Reports are written in the language you use with Claude; headings and IDs stay in English.
 
 ## How the plan guard works
 
@@ -90,7 +86,7 @@ Both stay silent when the project has no audit yet, when `plan_guard=off`, or wh
 
 ## Privacy and security
 
-Everything runs inside your normal Claude session: no server, no telemetry, no account. The audit is read-only, never opens `.env` files, and makes no network calls; only `/hardtruth:growth` may search the web, and it asks first. What runs on your machine: [`SECURITY.md`](SECURITY.md).
+Everything runs inside your normal Claude session: no server, no telemetry, no account. The audit is read-only, never opens `.env` files, and makes no network calls; only the growth module (`/hardtruth:growth`, or inside `/hardtruth:audit`) may search the web, and it asks first. What runs on your machine: [`SECURITY.md`](SECURITY.md).
 
 ## Sources
 

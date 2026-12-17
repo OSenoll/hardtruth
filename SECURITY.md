@@ -2,9 +2,9 @@
 
 hardtruth runs inside your own Claude Code session. It has no server, no telemetry and no account.
 
-## What runs on your machine
+## Shell scripts on your machine
 
-- **One shell script:** `hooks/plan-guard.sh` (POSIX `sh`). Claude Code runs it on two hook events: after a plan file is written, and before `ExitPlanMode`. It reads the hook's JSON from stdin, reads `.hardtruth/` in your project, and prints a short JSON answer. It makes no network calls and never runs code from your project.
+- **The hook script:** `hooks/plan-guard.sh` (POSIX `sh`). Claude Code runs it on two hook events: after a plan file is written, and before `ExitPlanMode`. It reads the hook's JSON from stdin, reads `.hardtruth/` in your project, and prints a short JSON answer. It makes no network calls and never runs code from your project.
 - **Stamp files:** the guard keeps a "this plan was already checked" stamp in `${XDG_CACHE_HOME:-~/.cache}/hardtruth-guard`. It refuses that folder if it is a symlink or owned by another user, and then stays silent instead of blocking.
 - **Helper scripts you run yourself:** `scripts/build-skill-zip.sh` and `scripts/card.sh` only read and write inside this plugin or your `.hardtruth/` folder.
 
@@ -12,11 +12,11 @@ hardtruth runs inside your own Claude Code session. It has no server, no telemet
 
 - Your repo, read-only: file names, manifests, git history, and the code paths each check names.
 - Never `.env` files, keys, tokens or customer data. A secret the agent sees by chance is never repeated.
-- The skills write only inside `.hardtruth/` in your project.
+- The skills write only inside `.hardtruth/` in your project, plus one exception: in plan mode, the short `## hardtruth check` section appended to the plan file.
 
 ## Network
 
-The audit itself makes no network calls. Only `/hardtruth:growth` may search the web for channels where your users gather, and it asks first. Your code is never sent anywhere except to the model you already use in Claude Code.
+The audit itself makes no network calls. Only the growth module (`/hardtruth:growth`, or inside `/hardtruth:audit`) may search the web for channels where your users gather, and it asks first. Your code is never sent anywhere except to the model you already use in Claude Code.
 
 ## Reporting a problem
 

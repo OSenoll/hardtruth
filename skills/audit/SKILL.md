@@ -19,7 +19,9 @@ One run, every module, one report. You run the modules in order, ask the founder
 | 3 | Store review | `${CLAUDE_PLUGIN_ROOT}/skills/store-review/SKILL.md` | the product has an iOS or Android app |
 | 4 | iOS quality | `${CLAUDE_PLUGIN_ROOT}/skills/ios-quality/SKILL.md` | the product has an iOS app |
 
-Read each module's SKILL.md and the references it names. Follow their checks exactly; only the asking and the saving change, as below. If the user named modules ("just phase and store review"), run only those, in this order.
+Read each module's SKILL.md and the references it names. Follow their checks exactly; only the asking and the saving change, as below. Under this audit, skip every module step after its "Write the report" step: the closing message and the offer to plan come once, from steps 5 and 6 here.
+
+If the user named modules ("just phase and store review"), run those plus Phase, in this order. Phase always runs: the audit file needs its `date` and `phase` for the plan guard, `check`, `progress` and `card`. A user who wants one module without Phase should run that module's own command, which saves to `.hardtruth/reports/`.
 
 ## Steps
 

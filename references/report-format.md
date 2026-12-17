@@ -142,9 +142,9 @@ top_fixes: ["Post 2 TikToks a day in one format", "Add a link to the app on the 
 Sections of a module report, in this order:
 
 1. `## Score`: the number and one line on what drives it.
-2. `## Findings`: one line per check that applies: `ID`, `pass` / `fail` / `unknown`, what you saw, the source tag, and for a fail the fix in one line. Fails first, worst first.
+2. `## Findings`: one line per check that applies: `ID`, the status (`pass`, `fail`, `unknown`; store-review also `console`, counted as `unknown`; checks that do not apply are `n/a` and may be left out), what you saw, the source tag, and for a fail the fix in one line. Fails first, worst first.
 3. `## Fix first`: the 3 fixes from `top_fixes`, each with how to verify it.
-4. The module's own extra section, if its reference names one (growth: `## Verdict`).
+4. The module's own extra sections, if it has any. Growth: `## Starter Story match`, `## Channel research` (or one line saying it was skipped), `## Verdict`.
 
 ## Module score
 
@@ -164,5 +164,18 @@ Write the report in the language the user writes in. Keep headings, front matter
 
 `/hardtruth:audit` writes one file in `.hardtruth/audits/` with the phase report and the module reports together.
 
-- Front matter: every phase key, plus `score` and `scores` (see "Module score"). A module that did not run is left out of `scores`.
-- Sections: the phase sections in their order (without the footer), then one section per module that ran, `## Growth`, `## Store review`, `## iOS quality`, each holding that module's `Score`, `Findings`, `Fix first` (and growth's `Verdict`) as `###` headings. Then `## Score`: the total, each module score, and every `likely` store-review fail by ID, even when the total is high. The footer line stays last.
+- Front matter: every phase key, plus `score` and `scores` (see "Module score"), on one line each. A module that did not run is left out of `scores`; a module that ran with an unknown score is written `unknown`:
+
+```
+---
+date: 2026-03-02
+phase: 3
+gate_before_passed: false
+primary_channel: tiktok-organic
+metrics: {users: 140, mrr_usd: 90, trial_to_paid: unknown}
+next_actions: ["Post 2 TikToks a day in one format", "Add Sign in with Apple", "Call 5 users who cancelled"]
+score: 61
+scores: {growth: 52, store_review: 70, ios_quality: unknown}
+---
+```
+- Sections: the phase sections in their order (without the footer), then one section per module that ran, `## Growth`, `## Store review`, `## iOS quality`, each holding that module's sections (`Score`, `Findings`, `Fix first`, and growth's `Starter Story match`, `Channel research`, `Verdict`) as `###` headings. Then `## Score`: the total, each module score, and every `likely` store-review fail by ID, even when the total is high. The footer line stays last.

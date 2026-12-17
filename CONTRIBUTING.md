@@ -25,7 +25,7 @@ A module is three things:
 
 1. `skills/<name>/SKILL.md`: the steps the agent follows.
 2. `references/<name>.md`: the checklist or rubric the steps use, with sources.
-3. Tests in `tests/content.test.sh` for the headings and keys the skill depends on.
+3. Tests in `tests/modules.test.sh` for the headings, keys and check count the skill depends on.
 
 A module run alone writes to `.hardtruth/reports/`. Only `phase` and `audit` write to `.hardtruth/audits/`, because the plan guard reads those.
 

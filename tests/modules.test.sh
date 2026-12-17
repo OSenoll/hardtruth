@@ -15,20 +15,20 @@ heads() { # file heading...
   f="$ROOT/$1"; shift
   for h in "$@"; do grep -q "^$h\$" "$f" 2>/dev/null && ok "$(basename "$f"): $h" || ko "$(basename "$f"): $h" missing; done
 }
-ids() { # file prefix min
-  n=$(grep -c -E "^\| $2-[A-Z0-9.-]+ \|" "$ROOT/$1" 2>/dev/null || true)
-  [ "${n:-0}" -ge "$3" ] && ok "$1 has >= $3 $2 checks ($n)" || ko "$1 checks" "found ${n:-0}"
+ids() { # file prefix exact-count
+  n=$(grep -c -E "^\| $2-[A-Za-z0-9.-]+ \|" "$ROOT/$1" 2>/dev/null || true)
+  [ "${n:-0}" = "$3" ] && ok "$1 has $3 $2 checks" || ko "$1 checks" "found ${n:-0}, expected $3 (update README/CHANGELOG counts too)"
 }
 
 # shared module report rules
 heads references/report-format.md '## Module reports' '## Module score'
-for k in 'module:' 'score:' 'top_fixes:'; do grep -q -- "$k" "$RF" && ok "module key $k" || ko "module key $k" missing; done
+for k in 'module: growth' 'score: 58' 'top_fixes:' 'scores: {growth'; do grep -q -- "$k" "$RF" && ok "module key $k" || ko "module key $k" missing; done
 grep -q '\.hardtruth/reports/' "$RF" && ok module_report_path || ko module_report_path missing
 
 # growth
 skill growth
 heads references/growth.md '## Marketability' '## Marketing reality' '## Starter Story match' '## Channel research' '## Verdict'
-ids references/growth.md G 10
+ids references/growth.md G 15
 grep -q -i 'ask first\|asks first\|ask before' "$ROOT/skills/growth/SKILL.md" 2>/dev/null && ok growth_asks_before_web || ko growth_asks_before_web missing
 grep -q -i 'never post' "$ROOT/references/growth.md" 2>/dev/null && ok growth_never_posts || ko growth_never_posts missing
 
@@ -56,7 +56,7 @@ done
 # store-review
 skill store-review
 heads references/store-review.md '## Detect the stack' '## Apple App Store' '## Google Play' '## Quick sweeps' '## Limits'
-ids references/store-review.md S 35
+ids references/store-review.md S 53
 grep -q 'developer.apple.com/app-store/review/guidelines' "$ROOT/references/store-review.md" 2>/dev/null && ok store_cites_apple || ko store_cites_apple missing
 grep -q -i 'console' "$ROOT/references/store-review.md" 2>/dev/null && ok store_console_rule || ko store_console_rule missing
 for id in 'S-5.1.1v' 'S-4.8' 'S-3.1.1' 'S-3.1.2c' 'S-PM1' 'S-G-DS' 'S-G-API' 'S-G-BILL'; do
@@ -66,9 +66,13 @@ done
 # ios-quality
 skill ios-quality
 heads references/ios-quality.md '## How to use' '## Limits'
-ids references/ios-quality.md Q 80
+ids references/ios-quality.md Q 113
+grep -q -E 'p\.[0-9]' "$ROOT/references/ios-quality.md" && ko ios_quality_no_page_numbers present || ok ios_quality_no_page_numbers
 grep -q 'swiftjectivec.com' "$ROOT/references/ios-quality.md" 2>/dev/null && ok ios_quality_credits_book || ko ios_quality_credits_book missing
 grep -q -i 'own words' "$ROOT/references/ios-quality.md" 2>/dev/null && ok ios_quality_own_words || ko ios_quality_own_words missing
+grep -q 'Phase always runs' "$ROOT/skills/audit/SKILL.md" && ok audit_phase_always || ko audit_phase_always missing
+grep -q -i 'skip every module step after' "$ROOT/skills/audit/SKILL.md" && ok audit_skips_module_tails || ko audit_skips_module_tails missing
+grep -q '## Starter Story match' "$RF" && ok report_lists_growth_sections || ko report_lists_growth_sections missing
 grep -q -i 'store-review' "$ROOT/skills/ios-quality/SKILL.md" 2>/dev/null && ok ios_quality_points_to_store_review || ko ios_quality_points_to_store_review missing
 
 # phase, orchestrator, card, platforms
