@@ -24,7 +24,7 @@ The most common regret in 207 founder interviews: months of building before any 
 | `/hardtruth:interview` | A user interview script built from what your audit could not answer. |
 | `/hardtruth:card` | A shareable image of your result: phase, score, module scores. No product details. |
 
-Every finding cites a rule, a phase, a guideline number or a benchmark, and says where it came from: `[repo]` (seen in your code), `[founder]` (you said it) or `[unknown]` (nobody knows yet, and how to find out). Findings from made-up users are marked `[simulated]`. The audit reads your repo first and asks only what the code cannot show.
+Every audit finding cites a rule, a phase, a guideline number or a benchmark, and says where it came from: `[repo]` (seen in your code), `[founder]` (you said it) or `[unknown]` (nobody knows yet, and how to find out). Findings from made-up users are marked `[simulated]` and cite a rule only when one fits. The audit reads your repo first and asks only what the code cannot show.
 
 ### The plan guard
 
@@ -76,7 +76,7 @@ Download `hardtruth-skill.zip` from the [releases page](https://github.com/OSeno
   config                               # optional: plan_guard=off
 ```
 
-Commit `.hardtruth/` to keep your history, or add it to `.gitignore`. The plugin never edits `.gitignore`. Outside `.hardtruth/` it writes one thing: the short `## hardtruth check` section it appends to a plan file in plan mode. Reports are written in the language you use with Claude; headings and IDs stay in English.
+Commit `.hardtruth/` to keep your history, or add it to `.gitignore`. The plugin never edits `.gitignore`. Outside `.hardtruth/` it writes one thing: the short `## hardtruth check` section it appends to a plan file in plan mode. `/hardtruth:personas` also uses a temporary screenshot folder and deletes it at the end. Reports are written in the language you use with Claude; headings and IDs stay in English.
 
 ## How the plan guard works
 
@@ -89,7 +89,7 @@ Both stay silent when the project has no audit yet, when `plan_guard=off`, or wh
 
 ## Privacy and security
 
-Everything runs inside your normal Claude session: no server, no telemetry, no account. The audit is read-only, never opens `.env` files, and makes no network calls; only the growth module (`/hardtruth:growth`, or inside `/hardtruth:audit`) may search the web, and it asks first. One module does more: `/hardtruth:personas` opens and uses your app, only after you say yes. It uses test accounts and never pays. Your app may count those visits in its analytics and spend its own API credit. What runs on your machine: [`SECURITY.md`](SECURITY.md).
+Everything runs inside your normal Claude session: no server, no telemetry, no account. The audit is read-only, never opens `.env` files, and makes no network calls; only the growth module (`/hardtruth:growth`, or inside `/hardtruth:audit`) may search the web, and it asks first. One module does more: `/hardtruth:personas` opens and uses your app, only after you say yes. It uses test accounts, never pays with real money, and resets the app between users, after it tells you what that deletes. Your app may count those visits in its analytics and spend its own API credit. What runs on your machine: [`SECURITY.md`](SECURITY.md).
 
 ## Sources
 

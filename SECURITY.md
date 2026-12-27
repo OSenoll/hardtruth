@@ -21,7 +21,9 @@ hardtruth runs inside your own Claude Code session. It has no server, no telemet
 - It starts only after you say yes, and the audit never runs it.
 - It prefers a local or staging build with test accounts. It never uses your own account or password, never pays, and never sends messages, posts or invites to real people.
 - On a production app it creates no account and stops at the first sign-up or payment wall.
-- It saves profiles, reports and screenshots only in `.hardtruth/`. Look at the screenshots before you commit that folder.
+- It keeps profiles, reports and screenshots in `.hardtruth/`. During the run each made-up user saves screenshots in a temporary folder that it deletes at the end. Look at the screenshots before you commit `.hardtruth/`.
+- Before each made-up user it resets the app: it clears the site's storage, or uninstalls and reinstalls the app in the simulator. It tells you first, because local data there is lost.
+- An app with a live backend is treated as production, also on localhost.
 - Your app may record the visits in its analytics and spend its own API credit.
 
 ## Network

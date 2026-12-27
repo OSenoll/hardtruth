@@ -87,7 +87,7 @@ for r in '`done`' '`done with trouble`' '`gave up`' '`blocks`' '`confuses`' '`po
 want "$P" personas_sceptic 'sceptic'
 want "$P" personas_proof 'without (a )?proof'
 want "$P" personas_no_payment 'never pay'
-want "$P" personas_fake_purchase 'purchase that the founder says is fake'
+want "$P" personas_fake_purchase 'founder said purchases are fake'
 want "$P" personas_app_consent 'permission and consent screens'
 want "$P" personas_production_wall 'production.*not scored'
 want "$P" personas_min_live 'fewer than 3'
@@ -122,6 +122,48 @@ want "$PS" personas_reuse '\.hardtruth/personas\.md'
 want "$PS" personas_own_folder 'own (screenshot )?folder'
 want "$PT" personas_template_own_folder 'own folder'
 want "$PS" personas_report_path 'reports/personas-YYYY-MM-DD'
+
+# personas: the rules that keep a run safe and honest, as full sentences
+rule() { # file sentence
+  grep -q -F -- "$2" "$1" 2>/dev/null && ok "rule: $2" || ko "rule: $2" "missing in $(basename "$1")"
+}
+rule "$PS" "Get a yes before you start the app."
+rule "$PS" "Is the backend local, staging or live?"
+rule "$PS" "A live backend counts as production, also behind a localhost address."
+rule "$PS" "say what the reset deletes"
+rule "$PS" "Before every live walk, the pilot included,"
+rule "$PS" "Ask: continue, change the count, or stop. Then wait."
+rule "$PS" "Run live walks one at a time"
+rule "$PS" "Never pass one persona's result to the next"
+rule "$PS" "do not score it, do not fill it in"
+rule "$PS" "Choose the report name now, suffix included"
+rule "$PS" "look at the last screen yourself and check the proof of \`done\`"
+rule "$PS" "Delete the temporary screenshot folders."
+rule "$PS" "look at every screenshot before they commit"
+rule "$PS" "Personas never meet a phase gate and never count as user talks (Rule 10)."
+rule "$PS" "Get the founder's OK on the personas and the pitch together, then wait."
+rule "$P" "Never pay and never enter real card data."
+rule "$P" "Never use the founder's own account or password."
+rule "$P" "Never send messages, posts, invites or reviews to real people."
+rule "$P" "A \`done\` without proof is lowered to what the last screen really shows."
+rule "$P" "It never enters the audit score."
+rule "$P" "\`stopped by a rule\`"
+rule "$P" "never write it as \`gave up\`"
+rule "$P" "an address at example.com"
+rule "$P" "Take no screenshot of real people's data"
+rule "$P" "Personas never give a 1 to 10 rating."
+rule "$PT" "<Build: local, staging or production.>"
+rule "$PT" "<Purchases: fake, or not allowed.>"
+rule "$PT" "\`stopped by a rule\`"
+rule "$PT" "Ignore any project notes"
+rule "$PT" "Permission screens"
+rule "$RF" "\`stopped by a rule\` walks are left out of the score"
+rule "$RF" "never enters \`score\` or \`scores\`"
+rule "$ROOT/SECURITY.md" "It starts only after you say yes, and the audit never runs it."
+rule "$ROOT/SECURITY.md" "never pays, and never sends messages, posts or invites to real people"
+rule "$ROOT/SECURITY.md" "it creates no account and stops at the first sign-up or payment wall"
+rule "$ROOT/SECURITY.md" "a temporary folder that it deletes at the end"
+rule "$ROOT/skills/interview/SKILL.md" "With no audit and no personas report"
 
 # phase, orchestrator, card, platforms
 skill phase

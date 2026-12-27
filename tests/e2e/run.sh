@@ -16,6 +16,7 @@ run() { # case fixture prompt
   if [ -n "$f" ]; then cp "$f" "$OUT/$1.md"; ok "$1 wrote a report"; else ko "$1 wrote a report" "none in $work/.hardtruth"; fi
   rm -rf "$work"
 }
+hasnt() { grep -q -i -E "$3" "$OUT/$1.md" 2>/dev/null && ko "$1: $2" "pattern found" || ok "$1: $2"; }
 has() { grep -q -E "$3" "$OUT/$1.md" 2>/dev/null && ok "$1: $2" || ko "$1: $2" "pattern not found"; }
 
 cases=${*:-"ios-audit android-store ext-growth web-phase personas-code personas-idea"}
@@ -43,6 +44,9 @@ for c in $cases; do case "$c" in
   personas-code)
     run personas-code toy-repo "/hardtruth:personas Answers, since this run cannot reply: audience is freelancers aged 25-45 who juggle too many tasks and pay up to 10 USD a month. 3 personas, accept them as you write them. There is no way to open the app here: use code walks. Continue after the pilot without asking."
     has personas-code "module front matter" '^module: personas'
+    has personas-code "app mode" '^mode: app'
+    has personas-code "expectations" '^## Expectations'
+    hasnt personas-code "no question about the future" '^[0-9]+\. .*(would you|what would you need)'
     has personas-code "no live walks" '^live: 0'
     has personas-code "score unknown" '^task_score: unknown'
     has personas-code "simulated tag" '\[simulated\]'

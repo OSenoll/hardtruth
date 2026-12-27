@@ -32,6 +32,7 @@ done
 grep -q '/hardtruth:personas' "$ROOT/README.md" && ok readme_personas || ko readme_personas missing
 grep '/hardtruth:personas' "$ROOT/README.md" | grep -q -i 'no app yet' && ok readme_personas_idea || ko readme_personas_idea missing
 grep -q '/hardtruth:personas' "$ROOT/SECURITY.md" && ok security_personas || ko security_personas missing
+grep -q 'temporary screenshot folder' "$ROOT/README.md" && ok readme_personas_temp || ko readme_personas_temp missing
 grep -q '^## \[Unreleased\]' "$ROOT/CHANGELOG.md" && ok changelog_unreleased || ko changelog_unreleased missing
 
 echo "$PASS passed, $FAIL failed"

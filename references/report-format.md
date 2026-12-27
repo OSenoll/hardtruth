@@ -163,16 +163,16 @@ top_fixes: ["Fix the dead Start link", "Say the price before the quiz", "Name th
 ```
 
 - `mode`: `app` (a live or code walk) or `idea` (reactions to the pitch only; `live` is 0 and `task_score` is `unknown`).
-- `personas`: how many were started. `live`: how many used the running app.
-- `task_score`: 0 to 100 by "Task score" in `personas.md`, or `unknown`. It is not a module score: it never enters `score` or `scores`, and it is never written as `score`.
+- `personas`: how many were started. `live`: how many gave a result from the running app, `stopped by a rule` included.
+- `task_score`: 0 to 100 by "Task score" in `personas.md`, or `unknown`. `stopped by a rule` walks are left out of the score. It is not a module score: it never enters `score` or `scores`, and it is never written as `score`.
 - `top_fixes`: up to 3 short strings, worst problem first. An empty list is allowed when nothing stopped anyone.
 
 Sections, in this order (idea mode has no task results, quit points or screenshots):
 
 1. `## Summary`: walk types first ("5 live" or "No live walk: read from code"), then the task results, the score, and one line that made-up users do not replace real ones (Rule 10).
 2. `## Expectations`: the pitch in one line, then each expectation that 2 or more personas had, with `met`, `not met` or `not seen` counts, `[simulated]`. In idea mode: what they expect, and how many understood the pitch.
-3. `## Shared obstacles`: each obstacle that 2 or more personas met: screen, cause, "3 of 5 personas", severity, screenshot or `code`, the fix in one line, `[simulated]`. `blocks` first. In idea mode: shared doubts, and personas whose current way is good enough, without severity.
-4. `## Persona by persona`: a short profile with its `assumed` details, task result with proof, own obstacles with the same fields, quit point, comment. A persona with no result is listed as "no result".
+3. `## Shared obstacles`: each obstacle that 2 or more personas met: screen, cause, "3 of 5 personas" (over the personas that gave a result), severity, screenshot or `code`, the fix in one line, `[simulated]`. `blocks` first. In idea mode: shared doubts, and personas whose current way is good enough, without severity.
+4. `## Persona by persona`: a short profile with its `assumed` details, task result with proof, own obstacles with the same fields, quit point, comment. Name the permission screens they refused and any tool fault. A persona with no result is listed as "no result".
 5. `## Fix first`: the fixes from `top_fixes`, each with how to verify it.
 6. `## Ask real users`: at most 5 questions about past behavior, each tied to a finding above. Never "Would you...?" or "What would you need...?": people guess wrong about their own future.
 
