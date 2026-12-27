@@ -12,7 +12,7 @@ Turn the unknowns of the newest audit into a short script that gets facts, not c
 
 ## Steps
 
-1. **Find the gaps.** Read the newest audit in `${CLAUDE_PROJECT_DIR}/.hardtruth/audits/` (by the "Newest audit" rule in `${CLAUDE_PLUGIN_ROOT}/references/report-format.md`) and any module reports in `.hardtruth/reports/`. Collect every `[unknown]` finding and every failed check that a user could answer. With no audit, ask the founder in one line what they most need to learn.
+1. **Find the gaps.** Read the newest audit in `${CLAUDE_PROJECT_DIR}/.hardtruth/audits/` (by the "Newest audit" rule in `${CLAUDE_PLUGIN_ROOT}/references/report-format.md`) and any module reports in `.hardtruth/reports/`. Collect every `[unknown]` finding and every failed check that a user could answer. From the newest personas report (by `date` in its front matter, then by suffix), also collect `## Ask real users`: these are guesses from made-up users, so ask about them and never treat them as answers. With no audit and no personas report, ask the founder in one line what they most need to learn.
 2. **Ask who** the call is with (a current user, someone who cancelled, a prospect who never tried it), if the user did not say.
 3. **Write the script** in `${CLAUDE_PLUGIN_ROOT}/templates/interview.md` shape, at most 10 questions, mapped to the gaps. Question rules:
    - ask about past behavior ("The last time this happened, what did you do?"), never about the future ("Would you use...?");

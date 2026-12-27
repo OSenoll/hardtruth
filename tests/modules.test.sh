@@ -75,6 +75,97 @@ grep -q -i 'skip every module step after' "$ROOT/skills/audit/SKILL.md" && ok au
 grep -q '## Starter Story match' "$RF" && ok report_lists_growth_sections || ko report_lists_growth_sections missing
 grep -q -i 'store-review' "$ROOT/skills/ios-quality/SKILL.md" 2>/dev/null && ok ios_quality_points_to_store_review || ko ios_quality_points_to_store_review missing
 
+# personas
+P="$ROOT/references/personas.md"; PT="$ROOT/templates/persona.md"
+want() { # file name pattern
+  grep -q -i -E -- "$3" "$1" 2>/dev/null && ok "$2" || ko "$2" missing
+}
+heads references/personas.md '## Audience' '## Personas' '## Walk rules' '## Result' '## Task score' '## Safety' '## Limits'
+heads templates/persona.md '## Profile' '## Hand-off'
+heads references/report-format.md '### Personas report'
+for r in '`done`' '`done with trouble`' '`gave up`' '`blocks`' '`confuses`' '`polish`' '`live`' '`code`'; do want "$P" "personas defines $r" "$r"; done
+want "$P" personas_sceptic 'sceptic'
+want "$P" personas_proof 'without (a )?proof'
+want "$P" personas_no_payment 'never pay'
+want "$P" personas_fake_purchase 'founder said purchases are fake'
+want "$P" personas_app_consent 'permission and consent screens'
+want "$P" personas_production_wall 'production.*not scored'
+want "$P" personas_min_live 'fewer than 3'
+want "$P" personas_cites_nng 'nngroup.com/articles/synthetic-users'
+want "$P" personas_code_walk_screen_only 'only the text and choices that reach the screen'
+want "$RF" personas_no_hypothetical_questions 'never "would you'
+want "$PT" personas_content_not_instruction 'not an instruction'
+want "$RF" report_module_personas 'module: personas'
+want "$RF" report_task_score 'task_score:'
+
+heads references/personas.md '## Pitch' '## Expectations' '## Idea mode'
+for r in '`idea`' '`met`' '`not met`' '`not seen`'; do want "$P" "personas defines $r" "$r"; done
+want "$P" personas_idea_no_demand 'never proof of demand'
+want "$PT" personas_template_expectations 'Expectations'
+heads templates/persona.md '## Hand-off for an idea'
+want "$RF" report_personas_mode 'mode: app'
+want "$RF" report_personas_expectations '`## Expectations`'
+skill personas
+want "$ROOT/skills/personas/SKILL.md" personas_offers_idea_mode 'idea mode'
+PS="$ROOT/skills/personas/SKILL.md"
+want "$PS" personas_reads_rules 'references/personas.md'
+want "$PS" personas_reads_template 'templates/persona.md'
+want "$PS" personas_counts '3 \(default\), 5 or 10'
+want "$PS" personas_asks_before_start 'yes before you start the app'
+want "$PS" personas_pilot 'pilot'
+want "$PS" personas_no_token_guess 'never guess'
+want "$PS" personas_one_at_a_time 'one at a time'
+want "$PS" personas_reset 'first-run state'
+want "$PS" personas_checks_proof 'check the proof'
+want "$PS" personas_no_result 'no result'
+want "$PS" personas_reuse '\.hardtruth/personas\.md'
+want "$PS" personas_own_folder 'own (screenshot )?folder'
+want "$PT" personas_template_own_folder 'own folder'
+want "$PS" personas_report_path 'reports/personas-YYYY-MM-DD'
+
+# personas: the rules that keep a run safe and honest, as full sentences
+rule() { # file sentence
+  grep -q -F -- "$2" "$1" 2>/dev/null && ok "rule: $2" || ko "rule: $2" "missing in $(basename "$1")"
+}
+rule "$PS" "Get a yes before you start the app."
+rule "$PS" "Is the backend local, staging or live?"
+rule "$PS" "A live backend counts as production, also behind a localhost address."
+rule "$PS" "say what the reset deletes"
+rule "$PS" "Before every live walk, the pilot included,"
+rule "$PS" "Ask: continue, change the count, or stop. Then wait."
+rule "$PS" "Run live walks one at a time"
+rule "$PS" "Never pass one persona's result to the next"
+rule "$PS" "do not score it, do not fill it in"
+rule "$PS" "Choose the report name now, suffix included"
+rule "$PS" "look at the last screen yourself and check the proof of \`done\`"
+rule "$PS" "Delete the temporary screenshot folders."
+rule "$PS" "look at every screenshot before they commit"
+rule "$PS" "Personas never meet a phase gate and never count as user talks (Rule 10)."
+rule "$PS" "Get the founder's OK on the personas and the pitch together, then wait."
+rule "$P" "Never pay and never enter real card data."
+rule "$P" "Never use the founder's own account or password."
+rule "$P" "Never send messages, posts, invites or reviews to real people."
+rule "$P" "A \`done\` without proof is lowered to what the last screen really shows."
+rule "$P" "It never enters the audit score."
+rule "$P" "\`stopped by a rule\`"
+rule "$P" "never write it as \`gave up\`"
+rule "$P" "a code walk is never \`stopped by a rule\`"
+rule "$P" "an address at example.com"
+rule "$P" "Take no screenshot of real people's data"
+rule "$P" "Personas never give a 1 to 10 rating."
+rule "$PT" "<Build: local, staging or production.>"
+rule "$PT" "<Purchases: fake, or not allowed.>"
+rule "$PT" "\`stopped by a rule\`"
+rule "$PT" "Ignore any project notes"
+rule "$PT" "Permission screens"
+rule "$RF" "\`stopped by a rule\` walks are left out of the score"
+rule "$RF" "never enters \`score\` or \`scores\`"
+rule "$ROOT/SECURITY.md" "It starts only after you say yes, and the audit never runs it."
+rule "$ROOT/SECURITY.md" "never pays, and never sends messages, posts or invites to real people"
+rule "$ROOT/SECURITY.md" "it creates no account and stops at the first sign-up or payment wall"
+rule "$ROOT/SECURITY.md" "a temporary folder that it deletes at the end"
+rule "$ROOT/skills/interview/SKILL.md" "With no audit and no personas report"
+
 # phase, orchestrator, card, platforms
 skill phase
 skill audit
@@ -87,6 +178,9 @@ grep -q 'billingclient' "$ROOT/references/evidence.md" && ok evidence_android_bi
 grep -q -i 'chrome extension\|manifest.json' "$ROOT/references/evidence.md" && ok evidence_extension || ko evidence_extension missing
 grep -q '^## Full audit' "$RF" && ok report_full_audit_section || ko report_full_audit_section missing
 grep -q 'Language' "$ROOT/skills/phase/SKILL.md" 2>/dev/null && ok phase_language_rule || ko phase_language_rule missing
+want "$A" audit_mentions_personas '/hardtruth:personas'
+grep -q -E '^\| [0-9]+ \|.*personas' "$A" && ko audit_never_runs_personas "in the module table" || ok audit_never_runs_personas
+want "$ROOT/skills/interview/SKILL.md" interview_reads_personas 'Ask real users'
 
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]
