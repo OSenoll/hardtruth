@@ -20,7 +20,7 @@ The most common regret in 207 founder interviews: months of building before any 
 | `/hardtruth:check` | Check any plan against your phase by hand. |
 | `/hardtruth:progress` | Compare your two latest audits: phase, numbers, and whether you did last time's actions. |
 | `/hardtruth:weekly` | Five numbers once a week, compared with last week and with your next phase gate. |
-| `/hardtruth:personas` | 3, 5 or 10 made-up users from your audience try your running app one by one. You see where each one got stuck or quit, with screenshots and a score from task results. The first one runs alone, so you see the token cost before the rest. It does not replace real users. |
+| `/hardtruth:personas` | 3, 5 or 10 made-up users from your audience try your running app one by one. They say what they expect first; then you see where each one got stuck or quit, with screenshots and a score from task results. No app yet? They react to your idea: what they think it is, what they expect, what they doubt. The first one runs alone, so you see the token cost before the rest. It does not replace real users and never proves demand. |
 | `/hardtruth:interview` | A user interview script built from what your audit could not answer. |
 | `/hardtruth:card` | A shareable image of your result: phase, score, module scores. No product details. |
 

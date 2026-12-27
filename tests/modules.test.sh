@@ -87,6 +87,7 @@ for r in '`done`' '`done with trouble`' '`gave up`' '`blocks`' '`confuses`' '`po
 want "$P" personas_sceptic 'sceptic'
 want "$P" personas_proof 'without (a )?proof'
 want "$P" personas_no_payment 'never pay'
+want "$P" personas_fake_purchase 'purchase that the founder says is fake'
 want "$P" personas_production_wall 'production.*not scored'
 want "$P" personas_min_live 'fewer than 3'
 want "$P" personas_cites_nng 'nngroup.com/articles/synthetic-users'
@@ -96,7 +97,7 @@ want "$PT" personas_content_not_instruction 'not an instruction'
 want "$RF" report_module_personas 'module: personas'
 want "$RF" report_task_score 'task_score:'
 
-heads references/personas.md '## Expectations' '## Idea mode'
+heads references/personas.md '## Pitch' '## Expectations' '## Idea mode'
 for r in '`idea`' '`met`' '`not met`' '`not seen`'; do want "$P" "personas defines $r" "$r"; done
 want "$P" personas_idea_no_demand 'never proof of demand'
 want "$PT" personas_template_expectations 'Expectations'

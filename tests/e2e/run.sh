@@ -1,6 +1,6 @@
 #!/bin/sh
 # Real headless runs on the fixture repos. Costs model tokens: CI never runs it.
-# Usage: sh tests/e2e/run.sh [case...]   cases: ios-audit android-store ext-growth web-phase personas-code
+# Usage: sh tests/e2e/run.sh [case...]   cases: ios-audit android-store ext-growth web-phase personas-code personas-idea
 # Reports are copied to tests/e2e/out/<case>.md. Needs the `claude` CLI.
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 OUT="$ROOT/tests/e2e/out"; mkdir -p "$OUT"
@@ -18,7 +18,7 @@ run() { # case fixture prompt
 }
 has() { grep -q -E "$3" "$OUT/$1.md" 2>/dev/null && ok "$1: $2" || ko "$1: $2" "pattern not found"; }
 
-cases=${*:-"ios-audit android-store ext-growth web-phase personas-code"}
+cases=${*:-"ios-audit android-store ext-growth web-phase personas-code personas-idea"}
 for c in $cases; do case "$c" in
   ios-audit)
     run ios-audit ios-sub-app "/hardtruth:audit Answers to your questions, since this run cannot reply: the buyer is adults 25-40 who scroll in bed and sleep late. Price 29.99 a year or 4.99 a month, 3-day trial. 140 users, 90 USD MRR, trial-to-paid unknown. Users find it through 2 TikToks a week, no fixed format. In the last 30 days I worked on new sound packs. I talked to 1 user this month. No ad spend. The 3-second version: a phone face-down next to a sleeping person, '11:02 pm, asleep'. Do not search the web. App Store Connect privacy URL: not set. Not in the Kids category."
@@ -47,6 +47,13 @@ for c in $cases; do case "$c" in
     has personas-code "score unknown" '^task_score: unknown'
     has personas-code "simulated tag" '\[simulated\]'
     has personas-code "real user questions" '^## Ask real users' ;;
+  personas-idea)
+    run personas-idea idea-only "/hardtruth:personas Answers, since this run cannot reply: audience is renters aged 22-40 in US cities who move every 1 to 3 years and lost part of a deposit before. 3 personas, accept them as you write them. The pitch in the README is fine. Continue after the pilot without asking."
+    has personas-idea "idea mode" '^mode: idea'
+    has personas-idea "score unknown" '^task_score: unknown'
+    has personas-idea "expectations" '^## Expectations'
+    has personas-idea "simulated tag" '\[simulated\]'
+    has personas-idea "real user questions" '^## Ask real users' ;;
   *) ko "$c" "unknown case" ;;
 esac; done
 echo "$PASS passed, $FAIL failed"

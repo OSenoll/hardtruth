@@ -5,6 +5,7 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 ## [Unreleased]
 
 - `/hardtruth:personas`: 3, 5 or 10 made-up users from your audience try the running app one by one. The report shows where they got stuck or quit, with screenshots, a score from task results, and questions for real users. The first persona runs alone and shows the token cost.
+- Idea mode for `/hardtruth:personas`: with no app yet, the personas read your pitch and say what they think it is, what they expect, what they use today and what they doubt. No score, and never proof of demand.
 - New source tag `[simulated]` for findings from made-up users.
 - `/hardtruth:interview` also reads the questions from the newest personas report.
 
