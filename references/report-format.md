@@ -194,7 +194,7 @@ top_fixes: ["Show one real review beside the promise", "Name the result in the s
 ```
 
 - `mode`: `app` or `idea`. In idea mode `score` is `unknown`.
-- `weakest_part`: `result`, `belief`, `time`, `effort`, `price`, `honesty` or `none`, by "Weakest part" in `offer.md`.
+- `weakest_part`: `result`, `belief`, `time`, `effort`, `price`, `honesty`, `none`, or `unknown` when nothing failed but a `must` check has no answer, by "Weakest part" in `offer.md`.
 - `top_fixes`: up to 3 short strings, the weakest part first. An empty list is allowed when nothing failed.
 - The offer score never enters `score` or `scores` of an audit. It judges words and first steps, not the business.
 

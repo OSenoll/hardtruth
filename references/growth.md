@@ -35,7 +35,7 @@ Is the founder doing it, or only planning to?
 
 ## Four ways to reach people
 
-There are four ways to tell people about a product ([Hormozi's leads course](https://www.acquisition.com/training/leads)). Show what the founder did in the last 14 days:
+There are four ways to tell people about a product ([Hormozi's leads course](https://www.acquisition.com/training/leads10)). Show what the founder did in the last 14 days:
 
 | Way | What counts | Last 14 days |
 | --- | --- | --- |
@@ -44,8 +44,9 @@ There are four ways to tell people about a product ([Hormozi's leads course](htt
 | Strangers | private messages or emails to people who fit the buyer | number or `unknown` |
 | Ads | money spent | amount or `unknown` |
 
-- All four near zero: this is the main finding of the report (Rule 1).
-- An empty way is not a fault. One channel done well beats four done badly (Rule 6). Name the one way to do more of, by phase: people you know and strangers in Phases 1 to 3, one content format from Phase 4, ads only after organic works (Rule 7).
+- `unknown` is not zero. Ask for it, and never guess a number.
+- All four known and near zero: this is the main finding of the report (Rule 1).
+- An empty way is not a fault. One channel done well beats four done badly (Rule 6). Name one way to do more of: the way that fits the primary channel in the report. Content can start before the product (Phase 1). First users can come from direct messages (Phase 3). Cold messages fit B2B and services; for a consumer app, mostly to find creators (`## Channels` in `playbook.md`). Ads only after organic works (Rule 7).
 - The target stays G-10. Hormozi's [rule of 100](https://www.acquisition.com/training/leads10) asks for 100 actions a day for 100 days: name it as a heavier pace if the founder asks for one, it is not a pass line.
 - Messages to strangers follow each platform's rules and the law on commercial email. One person, one real reason, no bulk sending. People you know who say "nice idea" are not proof of demand: only a payment or real use is.
 

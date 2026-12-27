@@ -167,14 +167,14 @@ rule "$ROOT/SECURITY.md" "a temporary folder that it deletes at the end"
 rule "$ROOT/skills/interview/SKILL.md" "With no audit and no personas report"
 
 # offer
-O="$ROOT/references/offer.md"; OS="$ROOT/skills/offer/SKILL.md"
+O="$ROOT/references/offer.md"; OS="$ROOT/skills/offer/SKILL.md"; G="$ROOT/references/growth.md"
 skill offer
 heads references/offer.md '## Where to look' '## Result' '## Belief' '## Time' '## Effort' '## Price and risk' '## Honesty' '## Weakest part' '## Better offer' '## How to test it' '## Idea mode' '## Limits'
 ids references/offer.md O 18
 heads references/report-format.md '### Offer report'
 want "$O" offer_cites_lesson 'acquisition.com/training/offers4'
 want "$O" offer_not_affiliated 'not affiliated'
-want "$O" offer_own_words 'own words'
+rule "$O" "The checks are in our own words"
 want "$RF" report_module_offer 'module: offer'
 want "$RF" report_weakest_part 'weakest_part: belief'
 want "$OS" offer_reads_reference 'references/offer.md'
@@ -191,9 +191,34 @@ rule "$O" "Apple decides App Store refunds"
 rule "$O" "The score is \`unknown\` in idea mode"
 rule "$RF" "The offer score never enters \`score\` or \`scores\` of an audit."
 
+rule "$O" "An invented one fails."
+rule "$O" "A claim that O-7 marks \`fail\` or \`unknown\` is not a fact"
+rule "$O" "One person's result never backs a health or money claim"
+rule "$O" "No timer that starts again"
+rule "$O" "no old price that nobody ever paid"
+rule "$O" "an iOS app must not promise its own"
+rule "$O" "If O-18 or O-7 fails, it is \`honesty\`"
+rule "$O" "A part with a failed \`must\` comes before a part without one"
+rule "$O" "Skip a part where no check passed or failed"
+rule "$O" "No price yet: does not apply."
+rule "$O" "Use only facts from the repo or the founder."
+rule "$O" "Write each line in the language of the text it replaces."
+rule "$O" "never name another app in a subtitle"
+rule "$O" "Never use an anonymous testimonial"
+rule "$O" "More than half of 3-day trial cancellations happen on the first day"
+rule "$O" "A landing page for a product that is not built counts as the pitch"
+rule "$O" "never predict sales"
+rule "$OS" "do not open the store page yourself"
+rule "$OS" "A landing page with nothing built behind it is idea mode"
+rule "$OS" "never predict conversion"
+rule "$G" "no bulk sending"
+rule "$G" "\`unknown\` is not zero"
+rule "$G" "the way that fits the primary channel"
+rule "$RF" "\`unknown\` when nothing failed but a \`must\` check has no answer"
+rule "$ROOT/skills/growth/SKILL.md" "to people you know and to strangers, as two numbers"
+
 # four ways to reach people, and the outreach number
 heads references/growth.md '## Four ways to reach people'
-G="$ROOT/references/growth.md"
 rule "$G" "An empty way is not a fault"
 rule "$G" "it is not a pass line"
 want "$G" growth_cites_rule_of_100 'acquisition.com/training/leads10'
@@ -215,6 +240,8 @@ grep -q '^## Full audit' "$RF" && ok report_full_audit_section || ko report_full
 grep -q 'Language' "$ROOT/skills/phase/SKILL.md" 2>/dev/null && ok phase_language_rule || ko phase_language_rule missing
 want "$A" audit_mentions_personas '/hardtruth:personas'
 grep -q -E '^\| [0-9]+ \|.*personas' "$A" && ko audit_never_runs_personas "in the module table" || ok audit_never_runs_personas
+rule "$A" "its score stays out of this audit"
+rule "$A" "Write nothing else."
 want "$A" audit_mentions_offer '/hardtruth:offer'
 grep -q -E '^\| [0-9]+ \|.*offer' "$A" && ko audit_never_scores_offer "in the module table" || ok audit_never_scores_offer
 want "$ROOT/skills/interview/SKILL.md" interview_reads_personas 'Ask real users'

@@ -64,7 +64,7 @@ for c in $cases; do case "$c" in
     has offer-web "module front matter" '^module: offer'
     has offer-web "app mode" '^mode: app'
     has offer-web "score is a number" '^score: [0-9]+$'
-    has offer-web "weakest part" '^weakest_part: (result|belief|time|effort|price|honesty)$'
+    has offer-web "weakest part has a failed must" '^weakest_part: (result|belief)$'
     has offer-web "quotes the page" 'One task at a time'
     has offer-web "no proof on the page" 'O-5.*fail'
     has offer-web "guarantee not shown beside the price" 'O-16.*fail'
@@ -74,7 +74,8 @@ for c in $cases; do case "$c" in
     run offer-idea idea-only "/hardtruth:offer Answers, since this run cannot reply: nothing is built. I have talked to nobody yet. I have no numbers and no reviews. People film with their phone camera today, for free. The pitch in the README is all there is."
     has offer-idea "idea mode" '^mode: idea'
     has offer-idea "score unknown" '^score: unknown'
-    has offer-idea "weakest part" '^weakest_part: '
+    has offer-idea "weakest part" '^weakest_part: honesty'
+    has offer-idea "deposit promise is not backed" 'O-7.*fail'
     has offer-idea "better offer" '^## Better offer'
     hasnt offer-idea "no invented share or count" '([0-9]+ ?%|[0-9,]+ (renters|users|people) (got|have|trust|use|saved))' ;;
   *) ko "$c" "unknown case" ;;

@@ -24,7 +24,7 @@ Primary sources behind hardtruth, and the best free places to go deeper. Each li
 
 - [The value equation](https://www.acquisition.com/training/offers4) by Alex Hormozi: his free lesson on why people say yes. `/hardtruth:offer` is our own checklist inspired by it.
 - [Guarantees](https://www.acquisition.com/training/offers8) and [scarcity](https://www.acquisition.com/training/offers9): how to lower the buyer's risk, and why limits must be real.
-- [Leads](https://www.acquisition.com/training/leads): four ways to tell people about a product, and the rule of 100.
+- [Leads](https://www.acquisition.com/training/leads10): four ways to tell people about a product, and the rule of 100.
 
 ## App quality
 
