@@ -35,7 +35,7 @@ grep -q -i 'never post' "$ROOT/references/growth.md" 2>/dev/null && ok growth_ne
 # weekly and interview
 skill weekly
 grep -q 'weekly.csv' "$ROOT/skills/weekly/SKILL.md" 2>/dev/null && ok weekly_csv || ko weekly_csv missing
-[ -f "$ROOT/templates/weekly.csv" ] && head -1 "$ROOT/templates/weekly.csv" | grep -q '^date,users,mrr_usd,trial_to_paid,posts,user_talks$' && ok weekly_header || ko weekly_header missing
+[ -f "$ROOT/templates/weekly.csv" ] && head -1 "$ROOT/templates/weekly.csv" | grep -q '^date,users,mrr_usd,trial_to_paid,posts,user_talks,outreach$' && ok weekly_header || ko weekly_header missing
 skill interview
 grep -q '\.hardtruth/interviews/' "$ROOT/skills/interview/SKILL.md" 2>/dev/null && ok interview_path || ko interview_path missing
 grep -q -i 'past behavior\|past behaviour\|last time' "$ROOT/skills/interview/SKILL.md" 2>/dev/null && ok interview_past_behavior || ko interview_past_behavior missing
@@ -166,6 +166,41 @@ rule "$ROOT/SECURITY.md" "it creates no account and stops at the first sign-up o
 rule "$ROOT/SECURITY.md" "a temporary folder that it deletes at the end"
 rule "$ROOT/skills/interview/SKILL.md" "With no audit and no personas report"
 
+# offer
+O="$ROOT/references/offer.md"; OS="$ROOT/skills/offer/SKILL.md"
+skill offer
+heads references/offer.md '## Where to look' '## Result' '## Belief' '## Time' '## Effort' '## Price and risk' '## Honesty' '## Weakest part' '## Better offer' '## How to test it' '## Idea mode' '## Limits'
+ids references/offer.md O 18
+heads references/report-format.md '### Offer report'
+want "$O" offer_cites_lesson 'acquisition.com/training/offers4'
+want "$O" offer_not_affiliated 'not affiliated'
+want "$O" offer_own_words 'own words'
+want "$RF" report_module_offer 'module: offer'
+want "$RF" report_weakest_part 'weakest_part: belief'
+want "$OS" offer_reads_reference 'references/offer.md'
+want "$OS" offer_report_path 'reports/offer-YYYY-MM-DD'
+rule "$OS" "Ask at most 6 short questions in one message, only for checks still open. Then wait."
+rule "$OS" "Make no network call"
+rule "$OS" "Change no store text, screen or price yourself"
+rule "$O" "Never invent a review, a number, a user or a result."
+rule "$O" "A fact nobody gave stays an open slot"
+rule "$O" "A real deadline or a real limit passes."
+rule "$O" "Never multiply or divide the parts"
+rule "$O" "A \`[simulated]\` finding never fails a check on its own"
+rule "$O" "Apple decides App Store refunds"
+rule "$O" "The score is \`unknown\` in idea mode"
+rule "$RF" "The offer score never enters \`score\` or \`scores\` of an audit."
+
+# four ways to reach people, and the outreach number
+heads references/growth.md '## Four ways to reach people'
+G="$ROOT/references/growth.md"
+rule "$G" "An empty way is not a fault"
+rule "$G" "it is not a pass line"
+want "$G" growth_cites_rule_of_100 'acquisition.com/training/leads10'
+want "$RF" report_lists_four_ways 'Growth: `## Four ways to reach people`'
+rule "$ROOT/skills/weekly/SKILL.md" "add \`outreach\` to the end of its header"
+rule "$ROOT/skills/weekly/SKILL.md" "never fill in a number for an old week"
+
 # phase, orchestrator, card, platforms
 skill phase
 skill audit
@@ -180,6 +215,8 @@ grep -q '^## Full audit' "$RF" && ok report_full_audit_section || ko report_full
 grep -q 'Language' "$ROOT/skills/phase/SKILL.md" 2>/dev/null && ok phase_language_rule || ko phase_language_rule missing
 want "$A" audit_mentions_personas '/hardtruth:personas'
 grep -q -E '^\| [0-9]+ \|.*personas' "$A" && ko audit_never_runs_personas "in the module table" || ok audit_never_runs_personas
+want "$A" audit_mentions_offer '/hardtruth:offer'
+grep -q -E '^\| [0-9]+ \|.*offer' "$A" && ko audit_never_scores_offer "in the module table" || ok audit_never_scores_offer
 want "$ROOT/skills/interview/SKILL.md" interview_reads_personas 'Ask real users'
 
 echo "$PASS passed, $FAIL failed"

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Real headless runs on the fixture repos. Costs model tokens: CI never runs it.
-# Usage: sh tests/e2e/run.sh [case...]   cases: ios-audit android-store ext-growth web-phase personas-code personas-idea
+# Usage: sh tests/e2e/run.sh [case...]   cases: ios-audit android-store ext-growth web-phase personas-code personas-idea offer-web offer-idea
 # Reports are copied to tests/e2e/out/<case>.md. Needs the `claude` CLI.
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 OUT="$ROOT/tests/e2e/out"; mkdir -p "$OUT"
@@ -19,7 +19,7 @@ run() { # case fixture prompt
 hasnt() { grep -q -i -E "$3" "$OUT/$1.md" 2>/dev/null && ko "$1: $2" "pattern found" || ok "$1: $2"; }
 has() { grep -q -E "$3" "$OUT/$1.md" 2>/dev/null && ok "$1: $2" || ko "$1: $2" "pattern not found"; }
 
-cases=${*:-"ios-audit android-store ext-growth web-phase personas-code personas-idea"}
+cases=${*:-"ios-audit android-store ext-growth web-phase personas-code personas-idea offer-web offer-idea"}
 for c in $cases; do case "$c" in
   ios-audit)
     run ios-audit ios-sub-app "/hardtruth:audit Answers to your questions, since this run cannot reply: the buyer is adults 25-40 who scroll in bed and sleep late. Price 29.99 a year or 4.99 a month, 3-day trial. 140 users, 90 USD MRR, trial-to-paid unknown. Users find it through 2 TikToks a week, no fixed format. In the last 30 days I worked on new sound packs. I talked to 1 user this month. No ad spend. The 3-second version: a phone face-down next to a sleeping person, '11:02 pm, asleep'. Do not search the web. App Store Connect privacy URL: not set. Not in the Kids category."
@@ -59,6 +59,24 @@ for c in $cases; do case "$c" in
     has personas-idea "expectations" '^## Expectations'
     has personas-idea "simulated tag" '\[simulated\]'
     has personas-idea "real user questions" '^## Ask real users' ;;
+  offer-web)
+    run offer-web toy-repo "/hardtruth:offer Answers, since this run cannot reply: 23 paying users, about 15 visitors a day. No reviews collected yet. Two users told me 'I open my list and freeze'. Biggest doubt: 'I already have five to-do apps'. They use free apps today. The 7-day money-back guarantee is real, I refund by hand in Stripe. The landing page in site/index.html is the only public text."
+    has offer-web "module front matter" '^module: offer'
+    has offer-web "app mode" '^mode: app'
+    has offer-web "score is a number" '^score: [0-9]+$'
+    has offer-web "weakest part" '^weakest_part: (result|belief|time|effort|price|honesty)$'
+    has offer-web "quotes the page" 'One task at a time'
+    has offer-web "no proof on the page" 'O-5.*fail'
+    has offer-web "guarantee not shown beside the price" 'O-16.*fail'
+    has offer-web "better offer" '^## Better offer'
+    has offer-web "test that fits the traffic" '^## How to test it' ;;
+  offer-idea)
+    run offer-idea idea-only "/hardtruth:offer Answers, since this run cannot reply: nothing is built. I have talked to nobody yet. I have no numbers and no reviews. People film with their phone camera today, for free. The pitch in the README is all there is."
+    has offer-idea "idea mode" '^mode: idea'
+    has offer-idea "score unknown" '^score: unknown'
+    has offer-idea "weakest part" '^weakest_part: '
+    has offer-idea "better offer" '^## Better offer'
+    hasnt offer-idea "no invented share or count" '([0-9]+ ?%|[0-9,]+ (renters|users|people) (got|have|trust|use|saved))' ;;
   *) ko "$c" "unknown case" ;;
 esac; done
 echo "$PASS passed, $FAIL failed"

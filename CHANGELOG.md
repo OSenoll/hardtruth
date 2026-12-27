@@ -4,6 +4,9 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 
 ## [Unreleased]
 
+- `/hardtruth:offer`: 18 checks on the promise itself (result, belief, time, effort, price and risk, honesty), the weakest part, and a better store line, first screen line and paywall line from true facts. Works on a pitch too. Its score stays out of the audit score. Inspired by Alex Hormozi's free lessons.
+- `/hardtruth:growth` shows a table of the four ways to reach people in the last 14 days.
+- `/hardtruth:weekly` tracks a sixth number, `outreach`. An older `weekly.csv` gets the new column; old rows stay empty.
 - `/hardtruth:personas`: 3, 5 or 10 made-up users from your audience try the running app one by one. The report shows where they got stuck or quit, with screenshots, a score from task results, and questions for real users. The first persona runs alone and shows the token cost.
 - Idea mode for `/hardtruth:personas`: with no app yet, the personas read your pitch and say what they think it is, what they expect, what they use today and what they doubt. No score, and never proof of demand.
 - New source tag `[simulated]` for findings from made-up users.

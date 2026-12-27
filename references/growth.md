@@ -33,6 +33,22 @@ Is the founder doing it, or only planning to?
 | G-14 | should | Paid spend waits until one organic format has worked. | Founder answer on ad spend vs proven format. Fail if ads run without a proven organic format. | Rule 7 |
 | G-15 | nice | A second channel is being tested only after the first works. | Founder answer. | Rule 12 |
 
+## Four ways to reach people
+
+There are four ways to tell people about a product ([Hormozi's leads course](https://www.acquisition.com/training/leads)). Show what the founder did in the last 14 days:
+
+| Way | What counts | Last 14 days |
+| --- | --- | --- |
+| People you know | private messages to friends, old colleagues, past users | number or `unknown` |
+| Content | public posts and videos | number or `unknown` |
+| Strangers | private messages or emails to people who fit the buyer | number or `unknown` |
+| Ads | money spent | amount or `unknown` |
+
+- All four near zero: this is the main finding of the report (Rule 1).
+- An empty way is not a fault. One channel done well beats four done badly (Rule 6). Name the one way to do more of, by phase: people you know and strangers in Phases 1 to 3, one content format from Phase 4, ads only after organic works (Rule 7).
+- The target stays G-10. Hormozi's [rule of 100](https://www.acquisition.com/training/leads10) asks for 100 actions a day for 100 days: name it as a heavier pace if the founder asks for one, it is not a pass line.
+- Messages to strangers follow each platform's rules and the law on commercial email. One person, one real reason, no bulk sending. People you know who say "nice idea" are not proof of demand: only a payment or real use is.
+
 ## Starter Story match
 
 Pick the 3 stories in `playbook.md` `## Stories` closest to this product: same platform first, then same buyer or category, then same price model. For each, one line: what they did for the first 100 users and which channel grew them. Then one line on what this founder can copy this week. Cite the story number and link.

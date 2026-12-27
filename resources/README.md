@@ -20,6 +20,12 @@ Primary sources behind hardtruth, and the best free places to go deeper. Each li
 - [Adapty: State of In-App Subscriptions](https://adapty.io/state-of-in-app-subscriptions/): a second set of subscription numbers. Do not mix its numbers with RevenueCat's; they are measured differently.
 - [MicroConf: State of Independent SaaS](https://microconf.com/state-of-indie-saas): survey of bootstrapped SaaS founders (needs a sign-up).
 
+## Offers and reach
+
+- [The value equation](https://www.acquisition.com/training/offers4) by Alex Hormozi: his free lesson on why people say yes. `/hardtruth:offer` is our own checklist inspired by it.
+- [Guarantees](https://www.acquisition.com/training/offers8) and [scarcity](https://www.acquisition.com/training/offers9): how to lower the buyer's risk, and why limits must be real.
+- [Leads](https://www.acquisition.com/training/leads): four ways to tell people about a product, and the rule of 100.
+
 ## App quality
 
 - [A Best-in-Class iOS App](https://www.swiftjectivec.com/introducing-the-best-in-class-book) by Jordan Morgan: a book series on what makes an iOS app feel excellent (accessibility, design, platform features, polish). `references/ios-quality.md` is our own checklist inspired by it; buy the book for the reasoning and the code.
@@ -29,4 +35,4 @@ Primary sources behind hardtruth, and the best free places to go deeper. Each li
 - [`templates/interview.md`](../templates/interview.md): a user interview script that asks about past behavior, not opinions.
 - [`templates/launch-checklist.md`](../templates/launch-checklist.md): the week before and the day of a launch.
 - [`templates/product-hunt-checklist.md`](../templates/product-hunt-checklist.md): a Product Hunt launch, step by step.
-- [`templates/weekly.csv`](../templates/weekly.csv): the five numbers `/hardtruth:weekly` tracks.
+- [`templates/weekly.csv`](../templates/weekly.csv): the six numbers `/hardtruth:weekly` tracks.
