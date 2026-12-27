@@ -35,5 +35,11 @@ grep -q '/hardtruth:personas' "$ROOT/SECURITY.md" && ok security_personas || ko 
 grep -q 'temporary screenshot folder' "$ROOT/README.md" && ok readme_personas_temp || ko readme_personas_temp missing
 grep -q '^## \[Unreleased\]' "$ROOT/CHANGELOG.md" && ok changelog_unreleased || ko changelog_unreleased missing
 
+# offer
+grep -q '/hardtruth:offer' "$ROOT/README.md" && ok readme_offer || ko readme_offer missing
+grep -q 'acquisition.com/training' "$ROOT/README.md" && ok readme_offer_source || ko readme_offer_source missing
+grep -q 'acquisition.com/training' "$ROOT/resources/README.md" && ok resources_offer || ko resources_offer missing
+grep -q '/hardtruth:offer' "$ROOT/CHANGELOG.md" && ok changelog_offer || ko changelog_offer missing
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]

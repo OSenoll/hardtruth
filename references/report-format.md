@@ -144,7 +144,7 @@ Sections of a module report, in this order:
 1. `## Score`: the number and one line on what drives it.
 2. `## Findings`: one line per check that applies: `ID`, the status (`pass`, `fail`, `unknown`; store-review also `console`, counted as `unknown`; checks that do not apply are `n/a` and may be left out), what you saw, the source tag, and for a fail the fix in one line. Fails first, worst first.
 3. `## Fix first`: the 3 fixes from `top_fixes`, each with how to verify it.
-4. The module's own extra sections, if it has any. Growth: `## Starter Story match`, `## Channel research` (or one line saying it was skipped), `## Verdict`.
+4. The module's own extra sections, if it has any. Growth: `## Four ways to reach people`, `## Starter Story match`, `## Channel research` (or one line saying it was skipped), `## Verdict`.
 
 ### Personas report
 
@@ -178,6 +178,35 @@ Sections, in this order (idea mode has no task results, quit points or screensho
 
 A finding cites a rule or phase when one fits; `[simulated]` alone is enough when none does.
 
+### Offer report
+
+`/hardtruth:offer` saves `.hardtruth/reports/offer-YYYY-MM-DD.md` (same-day suffixes `-2`, `-3`):
+
+```
+---
+module: offer
+mode: app
+date: 2026-03-02
+score: 46
+weakest_part: belief
+top_fixes: ["Show one real review beside the promise", "Name the result in the store subtitle", "Say the refund rule beside the price"]
+---
+```
+
+- `mode`: `app` or `idea`. In idea mode `score` is `unknown`.
+- `weakest_part`: `result`, `belief`, `time`, `effort`, `price`, `honesty`, `none`, or `unknown` when nothing failed but a `must` check has no answer, by "Weakest part" in `offer.md`.
+- `top_fixes`: up to 3 short strings, the weakest part first. An empty list is allowed when nothing failed.
+- The offer score never enters `score` or `scores` of an audit. It judges words and first steps, not the business.
+
+Sections, in this order:
+
+1. `## Score`: the number, the weakest part, and one line on why.
+2. `## Offer now`: the exact words in the store or landing text, the first screens and the paywall, each with its file or "pasted by the founder". Write "not seen" for a missing one.
+3. `## Findings`: as in the other module reports, with the quoted words. Fails first, worst first.
+4. `## Better offer`: the three lines beside the old ones, with every open slot listed and how to fill it.
+5. `## Fix first`: the fixes from `top_fixes`, each with how to verify it.
+6. `## How to test it`: one test that fits the traffic the product has today.
+
 ## Module score
 
 Each check in a module reference has a weight: `must` = 3, `should` = 2, `nice` = 1 (store-review: `likely` = 3, `possible` = 2, `polish` = 1).
@@ -210,4 +239,4 @@ score: 61
 scores: {growth: 52, store_review: 70, ios_quality: unknown}
 ---
 ```
-- Sections: the phase sections in their order (without the footer), then one section per module that ran, `## Growth`, `## Store review`, `## iOS quality`, each holding that module's sections (`Score`, `Findings`, `Fix first`, and growth's `Starter Story match`, `Channel research`, `Verdict`) as `###` headings. Then `## Score`: the total, each module score, and every `likely` store-review fail by ID, even when the total is high. The footer line stays last.
+- Sections: the phase sections in their order (without the footer), then one section per module that ran, `## Growth`, `## Store review`, `## iOS quality`, each holding that module's sections (`Score`, `Findings`, `Fix first`, and growth's `Four ways to reach people`, `Starter Story match`, `Channel research`, `Verdict`) as `###` headings. Then `## Score`: the total, each module score, and every `likely` store-review fail by ID, even when the total is high. The footer line stays last.

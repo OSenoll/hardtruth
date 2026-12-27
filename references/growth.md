@@ -33,6 +33,23 @@ Is the founder doing it, or only planning to?
 | G-14 | should | Paid spend waits until one organic format has worked. | Founder answer on ad spend vs proven format. Fail if ads run without a proven organic format. | Rule 7 |
 | G-15 | nice | A second channel is being tested only after the first works. | Founder answer. | Rule 12 |
 
+## Four ways to reach people
+
+There are four ways to tell people about a product ([Hormozi's leads course](https://www.acquisition.com/training/leads10)). Show what the founder did in the last 14 days:
+
+| Way | What counts | Last 14 days |
+| --- | --- | --- |
+| People you know | private messages to friends, old colleagues, past users | number or `unknown` |
+| Content | public posts and videos | number or `unknown` |
+| Strangers | private messages or emails to people who fit the buyer | number or `unknown` |
+| Ads | money spent | amount or `unknown` |
+
+- `unknown` is not zero. Ask for it, and never guess a number.
+- All four known and near zero: this is the main finding of the report (Rule 1).
+- An empty way is not a fault. One channel done well beats four done badly (Rule 6). Name one way to do more of: the way that fits the primary channel in the report. Content can start before the product (Phase 1). First users can come from direct messages (Phase 3). Cold messages fit B2B and services; for a consumer app, mostly to find creators (`## Channels` in `playbook.md`). Ads only after organic works (Rule 7).
+- The target stays G-10. Hormozi's [rule of 100](https://www.acquisition.com/training/leads10) asks for 100 actions a day for 100 days: name it as a heavier pace if the founder asks for one, it is not a pass line.
+- Messages to strangers follow each platform's rules and the law on commercial email. One person, one real reason, no bulk sending. People you know who say "nice idea" are not proof of demand: only a payment or real use is.
+
 ## Starter Story match
 
 Pick the 3 stories in `playbook.md` `## Stories` closest to this product: same platform first, then same buyer or category, then same price model. For each, one line: what they did for the first 100 users and which channel grew them. Then one line on what this founder can copy this week. Cite the story number and link.

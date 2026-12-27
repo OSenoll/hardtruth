@@ -21,10 +21,10 @@ Read first:
 ## Steps
 
 1. **Repo first.** Fill what the repo can show: the `evidence.md` rows "Build start", "First marketing sign", "Platform", "Analytics", and checks G-5, G-11, G-13. If `${CLAUDE_PROJECT_DIR}/.hardtruth/audits/` has an audit, read the newest one (by the "Newest audit" rule) for the phase and channel. Done when each of those has a value or `unknown`.
-2. **Ask the gaps.** One message, at most 6 short questions, only for checks still open. Usual ones: the buyer in one sentence (G-1), the 3-second version (G-4), the primary channel and posts in the last 14 days (G-9, G-10), user talks in the last 30 days (G-12), ad spend (G-14). In the same message, ask first whether you may search the web for channel research. Then wait.
+2. **Ask the gaps.** One message, at most 6 short questions, only for checks still open. Usual ones: the buyer in one sentence (G-1), the 3-second version (G-4), the primary channel, with posts in the last 14 days, and private messages sent to people you know and to strangers, as two numbers (G-9, G-10), user talks in the last 30 days (G-12), ad spend (G-14). In the same message, ask first whether you may search the web for channel research. Then wait.
 3. **Channel research**, only if the user said yes: follow `## Channel research` in `growth.md`.
 4. **Starter Story match:** pick 3 stories as `growth.md` says.
-5. **Write the report** as "Module reports" says, with the score from "Module score", then `## Starter Story match`, `## Channel research` (or one line saying it was skipped) and `## Verdict`. Every finding cites its check ID and rule, and ends with `[repo]`, `[founder]` or `[unknown]`. Show it in chat and save it to `${CLAUDE_PROJECT_DIR}/.hardtruth/reports/growth-YYYY-MM-DD.md`. Write nothing else.
+5. **Write the report** as "Module reports" says, with the score from "Module score", then the table from `## Four ways to reach people`, `## Starter Story match`, `## Channel research` (or one line saying it was skipped) and `## Verdict`. Every finding cites its check ID and rule, and ends with `[repo]`, `[founder]` or `[unknown]`. Show it in chat and save it to `${CLAUDE_PROJECT_DIR}/.hardtruth/reports/growth-YYYY-MM-DD.md`. Write nothing else.
 6. **Offer one next step:** a fix that needs code (for example share export, channel tracking) can go to plan mode: call `EnterPlanMode` if you have it, or tell the user to type `/plan <the fix>`. Everything else stays in the 14-day list.
 
 ## Standards

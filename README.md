@@ -12,14 +12,15 @@ The most common regret in 207 founder interviews: months of building before any 
 
 | Command | What you get |
 | --- | --- |
-| `/hardtruth:audit` | The full audit: every module below in order, one report, one score. Start here. |
+| `/hardtruth:audit` | The full audit: phase, growth, store review and iOS quality in order, one report, one score. Start here. |
 | `/hardtruth:phase` | Your phase (0 to 8) against a playbook from 207 founder interviews: doing right, doing wrong, channel fit, the 3 actions for the next 14 days, kill or keep. |
 | `/hardtruth:growth` | Can this be marketed, and are you really marketing it? A marketability score, your real posting and user-talk numbers, the 3 most similar founder stories, and optional research on where your buyers gather. |
+| `/hardtruth:offer` | Is the thing you offer good enough to say yes to? 18 checks on your store text, first screens and paywall: is the result clear, is it believable, how soon and how easily does the buyer get it, is saying yes safe. Then a better line for each place, from true facts only. Works on a pitch too. |
 | `/hardtruth:store-review` | App Store and Google Play rejection risks found in your code: account deletion, Sign in with Apple, in-app purchase, paywall wording, privacy manifest, permissions, target API level. 53 checks, each with a rule number and a fix. |
 | `/hardtruth:ios-quality` | 113 checks for how finished an iOS app feels: onboarding, permissions, notifications, paywall, accessibility, errors, performance, localization, system features. |
 | `/hardtruth:check` | Check any plan against your phase by hand. |
 | `/hardtruth:progress` | Compare your two latest audits: phase, numbers, and whether you did last time's actions. |
-| `/hardtruth:weekly` | Five numbers once a week, compared with last week and with your next phase gate. |
+| `/hardtruth:weekly` | Six numbers once a week, compared with last week and with your next phase gate. |
 | `/hardtruth:personas` | 3, 5 or 10 made-up users from your audience try your running app one by one. They say what they expect first; then you see where each one got stuck or quit, with screenshots and a score from task results. No app yet? They react to your idea: what they think it is, what they expect, what they doubt. The first one runs alone, so you see the token cost before the rest. It does not replace real users and never proves demand. |
 | `/hardtruth:interview` | A user interview script built from what your audit could not answer. |
 | `/hardtruth:card` | A shareable image of your result: phase, score, module scores. No product details. |
@@ -68,6 +69,7 @@ Download `hardtruth-skill.zip` from the [releases page](https://github.com/OSeno
 .hardtruth/
   audits/2026-12-14.md                 # full and phase audits (the plan guard reads these)
   reports/store-review-2026-12-14.md   # a module run on its own
+  reports/offer-2026-12-14.md          # /hardtruth:offer
   personas.md                          # the made-up users, reused in the next run
   reports/personas-2026-12-14.md       # their results, screenshots in a folder with the same name
   interviews/2026-12-15.md             # interview scripts
@@ -96,6 +98,7 @@ Everything runs inside your normal Claude session: no server, no telemetry, no a
 - **Playbook:** 207 [Starter Story](https://www.youtube.com/@starterstory) founder interviews, distilled into 12 rules, 9 phases, channel playbooks and 30 linked stories. The full roadmap with every story linked to its video: https://claude.ai/artifact/5ZQt7bs4jHGnr7ffm6gYiN. Revenue numbers are founders' own claims.
 - **Store review:** Apple's App Review Guidelines and Google Play's policies, read 2026-12-17, cited by number.
 - **iOS quality:** inspired by [A Best-in-Class iOS App](https://www.swiftjectivec.com/introducing-the-best-in-class-book) by Jordan Morgan, rewritten as checks in our own words. Buy the book.
+- **Offer:** inspired by Alex Hormozi's free [offers](https://www.acquisition.com/training/offers4) and [leads](https://www.acquisition.com/training/leads10) lessons, rewritten as checks for small apps in our own words. Not affiliated.
 - **Benchmarks:** RevenueCat's State of Subscription Apps 2026 and other public reports, every number with its source.
 
 More links and templates (launch checklist, Product Hunt checklist, interview script): [`resources/`](resources/README.md).
