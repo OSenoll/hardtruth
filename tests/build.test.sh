@@ -13,6 +13,7 @@ list=$(unzip -Z1 "$ZIP" 2>/dev/null)
 for f in hardtruth/SKILL.md hardtruth/references/playbook.md hardtruth/references/evidence.md hardtruth/references/report-format.md hardtruth/references/growth.md hardtruth/references/store-review.md hardtruth/references/ios-quality.md hardtruth/references/benchmarks.md; do
   printf '%s\n' "$list" | grep -qx "$f" && ok "zip has $f" || ko "zip has $f" missing
 done
+printf '%s\n' "$list" | grep -q persona && ko zip_without_personas present || ok zip_without_personas
 S="$ROOT/dist/hardtruth/SKILL.md"
 grep -q 'CLAUDE_PLUGIN_ROOT' "$S" 2>/dev/null && ko no_plugin_root_var "still present" || ok no_plugin_root_var
 grep -q 'CLAUDE_PROJECT_DIR' "$S" 2>/dev/null && ko no_project_dir_var "still present" || ok no_project_dir_var

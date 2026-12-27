@@ -2,6 +2,12 @@
 
 All notable changes are listed here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+- `/hardtruth:personas`: 3, 5 or 10 made-up users from your audience try the running app one by one. The report shows where they got stuck or quit, with screenshots, a score from task results, and questions for real users. The first persona runs alone and shows the token cost.
+- New source tag `[simulated]` for findings from made-up users.
+- `/hardtruth:interview` also reads the questions from the newest personas report.
+
 ## [0.1.0]
 
 First public release.

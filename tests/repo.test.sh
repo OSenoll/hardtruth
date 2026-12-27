@@ -28,5 +28,10 @@ for img in $(grep -o 'docs/images/[A-Za-z0-9._-]*' "$ROOT/README.md"); do
   [ -f "$ROOT/$img" ] && ok "image exists: $img" || ko "image exists: $img" missing
 done
 
+# personas: the one module that starts the app must say so in public
+grep -q '/hardtruth:personas' "$ROOT/README.md" && ok readme_personas || ko readme_personas missing
+grep -q '/hardtruth:personas' "$ROOT/SECURITY.md" && ok security_personas || ko security_personas missing
+grep -q '^## \[Unreleased\]' "$ROOT/CHANGELOG.md" && ok changelog_unreleased || ko changelog_unreleased missing
+
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]
