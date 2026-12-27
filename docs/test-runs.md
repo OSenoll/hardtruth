@@ -27,3 +27,19 @@ Not covered here: the PreToolUse deny path in an interactive session (see `hook-
 | web-phase | `/hardtruth:phase` on `toy-repo` | Phase in front matter, report in the playbook format. | Pass |
 
 A first attempt without `--add-dir` could not read the plugin's reference files under `claude -p`; the agent stopped and said so instead of inventing a report. The README now tells headless users to pass `--add-dir`.
+
+## Personas runs, 2026-12-27
+
+Personas on Sonnet. Rows 1, 2 and 5 are headless (`claude -p`). Rows 3 and 4 followed the skill text in the Claude desktop app, with its built-in browser and iOS Simulator tools; the operator answered as the founder.
+
+| # | Run | Tokens and time | Key output | Result |
+| --- | --- | --- | --- | --- |
+| 1 | `personas-code`: 3 code walks on `toy-repo` | not recorded, about 100 s | `live: 0`, `task_score: unknown`, says "read from code" first. 6 of 6 checks. Two fixes came from it: a code walk now uses on-screen text only, and "What would you need...?" questions are banned. | Pass |
+| 2 | Second run on the same folder and day | about 145,000 tokens, $0.64 for the session, 40 s | Reused the saved personas, wrote a `-2` report, left the first report as it was. | Pass |
+| 3 | 3 live web walks on `toy-repo`, whose sign-up link is dead | 99,669 (pilot) + 100,466 + 102,337 tokens; 19 to 26 s each. Pilot estimate for the other two: about 199,000; real: 202,803 | All 3 met the dead link and gave up, `task_score: 0`, every obstacle had a screenshot. Fix from it: persona 2 saw persona 1's files, so each one now has its own folder. | Pass |
+| 4 | 1 live walk on an iOS app, test server, fake purchase | 209,960 tokens, 8 min, 118 tool calls | About 30 screens, 11 screenshots, `gave up`. Obstacles with screenshots on 7 screens. Fix from it: the hand-off now says who decides on the app's permission screens. | Pass |
+| 5 | `personas-idea`: 3 reactions to `idea-only` | about 142,000 tokens | All 3 understood the pitch, all 3 doubted the same claim, 2 of 3 called their free way good enough. No score. 6 of 6 checks. | Pass |
+
+Most of a short walk's tokens are the agent's own setup (tools and plugins), so the cost depends on the machine. That is why the pilot measures it.
+
+Not covered: Android emulators, a production app, 5 or 10 personas in one run, and an interactive run of the installed command with a founder who answers.

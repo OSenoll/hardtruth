@@ -127,6 +127,7 @@ Example: 2 `done`, 2 `done with trouble` and 1 `gave up` give 3 ÷ 5 = 60.
 - Start or open the app only after the founder says yes.
 - Never pay and never enter card data. In a local or staging build, a purchase that the founder says is fake may be completed, if this person would accept the offer. Without that word from the founder, the payment screen is the end of the walk.
 - Use test accounts on a local or staging build. Never use the founder's own account or password.
+- In a local or staging build, the app's own permission and consent screens (AI replies, notifications, cookies) are this person's choice, because every detail they give is made up. Say in the result which ones they refused: the app then shows a different path. On a production app, refuse everything that is not essential.
 - Never send messages, posts, invites or reviews to real people.
 - Only a production app: create no account, stop at the first sign-up or payment wall; that persona is not scored.
 - Tell the founder about two costs outside Claude: visits can appear in the app's analytics, and an app with AI features spends its own API credit.
