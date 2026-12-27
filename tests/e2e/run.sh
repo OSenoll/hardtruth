@@ -1,6 +1,6 @@
 #!/bin/sh
 # Real headless runs on the fixture repos. Costs model tokens: CI never runs it.
-# Usage: sh tests/e2e/run.sh [case...]   cases: ios-audit android-store ext-growth web-phase
+# Usage: sh tests/e2e/run.sh [case...]   cases: ios-audit android-store ext-growth web-phase personas-code
 # Reports are copied to tests/e2e/out/<case>.md. Needs the `claude` CLI.
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 OUT="$ROOT/tests/e2e/out"; mkdir -p "$OUT"
@@ -18,7 +18,7 @@ run() { # case fixture prompt
 }
 has() { grep -q -E "$3" "$OUT/$1.md" 2>/dev/null && ok "$1: $2" || ko "$1: $2" "pattern not found"; }
 
-cases=${*:-"ios-audit android-store ext-growth web-phase"}
+cases=${*:-"ios-audit android-store ext-growth web-phase personas-code"}
 for c in $cases; do case "$c" in
   ios-audit)
     run ios-audit ios-sub-app "/hardtruth:audit Answers to your questions, since this run cannot reply: the buyer is adults 25-40 who scroll in bed and sleep late. Price 29.99 a year or 4.99 a month, 3-day trial. 140 users, 90 USD MRR, trial-to-paid unknown. Users find it through 2 TikToks a week, no fixed format. In the last 30 days I worked on new sound packs. I talked to 1 user this month. No ad spend. The 3-second version: a phone face-down next to a sleeping person, '11:02 pm, asleep'. Do not search the web. App Store Connect privacy URL: not set. Not in the Kids category."
@@ -40,6 +40,13 @@ for c in $cases; do case "$c" in
   web-phase)
     run web-phase toy-repo "/hardtruth:phase Answers: 23 paying users, 184 USD MRR, all from friends and one Reddit post. In the last 30 days I built dark mode and custom jar colors. I talked to 2 users. No analytics."
     has web-phase "phase in front matter" '^phase: [0-9]' ;;
+  personas-code)
+    run personas-code toy-repo "/hardtruth:personas Answers, since this run cannot reply: audience is freelancers aged 25-45 who juggle too many tasks and pay up to 10 USD a month. 3 personas, accept them as you write them. There is no way to open the app here: use code walks. Continue after the pilot without asking."
+    has personas-code "module front matter" '^module: personas'
+    has personas-code "no live walks" '^live: 0'
+    has personas-code "score unknown" '^task_score: unknown'
+    has personas-code "simulated tag" '\[simulated\]'
+    has personas-code "real user questions" '^## Ask real users' ;;
   *) ko "$c" "unknown case" ;;
 esac; done
 echo "$PASS passed, $FAIL failed"

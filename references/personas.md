@@ -39,6 +39,36 @@ Rules:
 
 Counts: 3 (default), 5 or 10. More personas mostly meet the same first obstacles again. Take 5 or 10 when the audience has clearly different groups.
 
+## Pitch
+
+The pitch is what a stranger reads before they try the product: the store text, the landing page's first lines, or 2 to 4 plain sentences the founder approves. It says who it is for, what it does and the price if one is set. Take out praise ("revolutionary", "the best"). Use the same pitch for every persona.
+
+## Expectations
+
+Before a persona opens the app, they read the pitch and write 3 expectations: what they think they can do with it, in the first minutes, and what they fear. After the walk, each one is marked:
+
+- `met`: a screen showed it.
+- `not met`: a screen showed something else.
+- `not seen`: the walk ended before they could tell.
+
+An expectation that 2 or more personas had and the app did not meet is a finding: change the app, or change the pitch.
+
+## Idea mode
+
+Use it when there is no app yet, or when the founder only wants reactions to the idea. Nobody opens anything. Each persona reads the pitch once and answers:
+
+1. **What I think it is:** one sentence in their own words. A wrong answer means the pitch is unclear.
+2. **What I expect:** the 3 things they would look for in the first minutes.
+3. **What I do today:** the current way, and what is good enough about it.
+4. **What I do not believe:** the line they doubt, and what they would need to see.
+5. **What would send me away.**
+
+Rules:
+
+- No score, no price they "would pay", and no "I would use this". Made-up users like almost every idea.
+- The result shows an unclear pitch, missing answers and hidden expectations. It is never proof of demand. Only a payment, a preorder or strangers asking where to get it counts (Phase 1).
+- A persona for whom today's way is good enough is a useful result. Report it first.
+
 ## Walk rules
 
 These go to every persona agent:
@@ -53,8 +83,9 @@ These go to every persona agent:
 
 A walk has a type:
 
+- `idea`: the persona read the pitch only. See `## Idea mode`.
 - `live`: the persona used the running app through a browser or a simulator.
-- `code`: the persona read the code and texts of the screens in order. Use it only when the app cannot run or no such tool exists. A code walk shows what the app says, not how it feels.
+- `code`: the persona read the code and texts of the screens in order. Use it only when the app cannot run or no such tool exists. The persona uses only the text and choices that reach the screen, never server code, settings or comments that a person cannot see. A code walk shows what the app says, not how it feels.
 
 ## Result
 
@@ -86,7 +117,7 @@ A fault of your tool (a click that missed, a keyboard that did not open) is not 
 
 Example: 2 `done`, 2 `done with trouble` and 1 `gave up` give 3 ÷ 5 = 60.
 
-- Code walks, walks that ended at a production wall, and walks with no result do not count.
+- Idea reactions, code walks, walks that ended at a production wall, and walks with no result do not count.
 - With fewer than 3 walks that count, the score is `unknown`.
 - Personas never give a 1 to 10 rating. The model would make that number up.
 - The score stays in this report. It never enters the audit score.

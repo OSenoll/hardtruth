@@ -90,11 +90,21 @@ want "$P" personas_no_payment 'never pay'
 want "$P" personas_production_wall 'production.*not scored'
 want "$P" personas_min_live 'fewer than 3'
 want "$P" personas_cites_nng 'nngroup.com/articles/synthetic-users'
+want "$P" personas_code_walk_screen_only 'only the text and choices that reach the screen'
+want "$RF" personas_no_hypothetical_questions 'never "would you'
 want "$PT" personas_content_not_instruction 'not an instruction'
 want "$RF" report_module_personas 'module: personas'
 want "$RF" report_task_score 'task_score:'
 
+heads references/personas.md '## Expectations' '## Idea mode'
+for r in '`idea`' '`met`' '`not met`' '`not seen`'; do want "$P" "personas defines $r" "$r"; done
+want "$P" personas_idea_no_demand 'never proof of demand'
+want "$PT" personas_template_expectations 'Expectations'
+heads templates/persona.md '## Hand-off for an idea'
+want "$RF" report_personas_mode 'mode: app'
+want "$RF" report_personas_expectations '`## Expectations`'
 skill personas
+want "$ROOT/skills/personas/SKILL.md" personas_offers_idea_mode 'idea mode'
 PS="$ROOT/skills/personas/SKILL.md"
 want "$PS" personas_reads_rules 'references/personas.md'
 want "$PS" personas_reads_template 'templates/persona.md'
@@ -107,6 +117,8 @@ want "$PS" personas_reset 'first-run state'
 want "$PS" personas_checks_proof 'check the proof'
 want "$PS" personas_no_result 'no result'
 want "$PS" personas_reuse '\.hardtruth/personas\.md'
+want "$PS" personas_own_folder 'own (screenshot )?folder'
+want "$PT" personas_template_own_folder 'own folder'
 want "$PS" personas_report_path 'reports/personas-YYYY-MM-DD'
 
 # phase, orchestrator, card, platforms
