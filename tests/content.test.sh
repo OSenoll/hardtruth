@@ -40,7 +40,7 @@ done
 for sec in 'Since last audit' 'Phase' 'Doing right' 'Doing wrong' 'Channel fit' 'Onboarding and paywall check' 'Next 14 days' 'Kill or keep'; do
   grep -q "^## $sec" "$RF" 2>/dev/null && ok "report section: $sec" || ko "report section: $sec" missing
 done
-for tag in '\[repo\]' '\[founder\]' '\[unknown\]'; do
+for tag in '\[repo\]' '\[founder\]' '\[unknown\]' '\[simulated\]'; do
   grep -q "$tag" "$RF" 2>/dev/null && ok "source tag $tag" || ko "source tag $tag" missing
 done
 grep -q "Unofficial. Distilled from 207 Starter Story interviews. Not affiliated with Starter Story." "$RF" 2>/dev/null && ok report_footer || ko report_footer missing

@@ -30,7 +30,7 @@ next_actions: ["Post 2 TikToks a day in the 'day 1 vs day 30' format", "Call 5 u
 
 ## Sections, in this order
 
-Each finding ends with its source tag: `[repo]` (seen in the code or git history), `[founder]` (the founder said it), `[unknown]` (nobody knows yet; say how to find out). Every judgment cites `(Rule N)` or `(Phase N)`.
+Each finding ends with its source tag: `[repo]` (seen in the code or git history), `[founder]` (the founder said it), `[unknown]` (nobody knows yet; say how to find out). A personas report adds `[simulated]` (a made-up user met it; it never counts as a user talk). Every judgment cites `(Rule N)` or `(Phase N)`.
 
 1. `## Since last audit` (only when an earlier audit exists): phase change, each earlier next action done or not, metric changes.
 2. `## Phase`: the phase number and name, and whether the gate before it was passed.
@@ -145,6 +145,35 @@ Sections of a module report, in this order:
 2. `## Findings`: one line per check that applies: `ID`, the status (`pass`, `fail`, `unknown`; store-review also `console`, counted as `unknown`; checks that do not apply are `n/a` and may be left out), what you saw, the source tag, and for a fail the fix in one line. Fails first, worst first.
 3. `## Fix first`: the 3 fixes from `top_fixes`, each with how to verify it.
 4. The module's own extra sections, if it has any. Growth: `## Starter Story match`, `## Channel research` (or one line saying it was skipped), `## Verdict`.
+
+### Personas report
+
+`/hardtruth:personas` saves `.hardtruth/reports/personas-YYYY-MM-DD.md` (same-day suffixes `-2`, `-3`) and puts the screenshots in a folder with the same name. It has its own front matter and sections:
+
+```
+---
+module: personas
+date: 2026-03-02
+personas: 5
+live: 5
+task_score: 60
+top_fixes: ["Fix the dead Start link", "Say the price before the quiz", "Name the first step on the home screen"]
+---
+```
+
+- `personas`: how many were started. `live`: how many used the running app.
+- `task_score`: 0 to 100 by "Task score" in `personas.md`, or `unknown`. It is not a module score: it never enters `score` or `scores`, and it is never written as `score`.
+- `top_fixes`: up to 3 short strings, worst problem first. An empty list is allowed when nothing stopped anyone.
+
+Sections, in this order:
+
+1. `## Summary`: walk types first ("5 live" or "No live walk: read from code"), then the task results, the score, and one line that made-up users do not replace real ones (Rule 10).
+2. `## Shared obstacles`: each obstacle that 2 or more personas met: screen, cause, "3 of 5 personas", severity, screenshot or `code`, the fix in one line, `[simulated]`. `blocks` first.
+3. `## Persona by persona`: a short profile with its `assumed` details, task result with proof, own obstacles with the same fields, quit point, comment. A persona with no result is listed as "no result".
+4. `## Fix first`: the fixes from `top_fixes`, each with how to verify it.
+5. `## Ask real users`: at most 5 questions about past behavior, each tied to a finding above.
+
+A finding cites a rule or phase when one fits; `[simulated]` alone is enough when none does.
 
 ## Module score
 

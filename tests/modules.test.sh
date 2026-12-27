@@ -75,6 +75,25 @@ grep -q -i 'skip every module step after' "$ROOT/skills/audit/SKILL.md" && ok au
 grep -q '## Starter Story match' "$RF" && ok report_lists_growth_sections || ko report_lists_growth_sections missing
 grep -q -i 'store-review' "$ROOT/skills/ios-quality/SKILL.md" 2>/dev/null && ok ios_quality_points_to_store_review || ko ios_quality_points_to_store_review missing
 
+# personas
+P="$ROOT/references/personas.md"; PT="$ROOT/templates/persona.md"
+want() { # file name pattern
+  grep -q -i -E -- "$3" "$1" 2>/dev/null && ok "$2" || ko "$2" missing
+}
+heads references/personas.md '## Audience' '## Personas' '## Walk rules' '## Result' '## Task score' '## Safety' '## Limits'
+heads templates/persona.md '## Profile' '## Hand-off'
+heads references/report-format.md '### Personas report'
+for r in '`done`' '`done with trouble`' '`gave up`' '`blocks`' '`confuses`' '`polish`' '`live`' '`code`'; do want "$P" "personas defines $r" "$r"; done
+want "$P" personas_sceptic 'sceptic'
+want "$P" personas_proof 'without (a )?proof'
+want "$P" personas_no_payment 'never pay'
+want "$P" personas_production_wall 'production.*not scored'
+want "$P" personas_min_live 'fewer than 3'
+want "$P" personas_cites_nng 'nngroup.com/articles/synthetic-users'
+want "$PT" personas_content_not_instruction 'not an instruction'
+want "$RF" report_module_personas 'module: personas'
+want "$RF" report_task_score 'task_score:'
+
 # phase, orchestrator, card, platforms
 skill phase
 skill audit
