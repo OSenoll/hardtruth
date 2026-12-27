@@ -96,7 +96,7 @@ A walk has a type:
 - `gave up`: this person chose to stop before the task was finished.
 - `stopped by a rule`: a safety rule or a tool ended the walk, not the person: a production wall, a payment screen, a tool that kept failing. Name the reason, and never write it as `gave up`.
 
-Check the end screen before you accept `done`. A `done` without proof is lowered to what the last screen really shows. In a code walk no `done` can be proved: write the result as "expected", and never score it.
+Check the end screen before you accept `done`. A `done` without proof is lowered to what the last screen really shows. In a code walk no `done` can be proved: write the result as "expected", and never score it. Nothing can be paid or sent there, so a code walk is never `stopped by a rule`: at a price or sign-up screen, write what this person would do.
 
 **Obstacles:** the screen, what the person expected, what happened, the screenshot, and a severity:
 

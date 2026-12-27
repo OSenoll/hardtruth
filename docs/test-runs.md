@@ -40,6 +40,12 @@ Personas on Sonnet. Rows 1, 2 and 5 are headless (`claude -p`). Rows 3 and 4 fol
 | 4 | 1 live walk on an iOS app, test server, fake purchase | 209,960 tokens, 8 min, 118 tool calls | About 30 screens, 11 screenshots, `gave up`. Obstacles with screenshots on 7 screens. Fix from it: the hand-off now says who decides on the app's permission screens. | Pass |
 | 5 | `personas-idea`: 3 reactions to `idea-only` | about 142,000 tokens | All 3 understood the pitch, all 3 doubted the same claim, 2 of 3 called their free way good enough. No score. 6 of 6 checks. | Pass |
 
+After an independent review the text changed: build questions, reset warning, `stopped by a rule`, stronger rules for code walks. Then:
+
+- `personas-code` ran again on the final text: 10 of 10 checks, about 176,000 tokens for 3 personas (pilot 58,676). The report was complete in about 2 minutes, but the `claude` process did not exit and was stopped by hand.
+- `personas-idea` ran again before the last code walk rule: 6 of 6 checks.
+- Rows 3 and 4 did not run again, so the reset warning, the build questions and `stopped by a rule` have no live run yet.
+
 Most of a short walk's tokens are the agent's own setup (tools and plugins), so the cost depends on the machine. That is why the pilot measures it.
 
 Not covered: Android emulators, a production app, 5 or 10 personas in one run, and an interactive run of the installed command with a founder who answers.

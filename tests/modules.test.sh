@@ -149,6 +149,7 @@ rule "$P" "A \`done\` without proof is lowered to what the last screen really sh
 rule "$P" "It never enters the audit score."
 rule "$P" "\`stopped by a rule\`"
 rule "$P" "never write it as \`gave up\`"
+rule "$P" "a code walk is never \`stopped by a rule\`"
 rule "$P" "an address at example.com"
 rule "$P" "Take no screenshot of real people's data"
 rule "$P" "Personas never give a 1 to 10 rating."

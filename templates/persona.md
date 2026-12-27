@@ -30,7 +30,7 @@ Send this to the persona agent, with the parts in `<...>` filled in. Send nothin
 > Leave the app open on your last screen. Do not reset it.
 >
 > Answer in <language> with exactly these parts:
-> 1. **Task result:** `done`, `done with trouble`, `gave up` or `stopped by a rule` (with the reason), and the screenshot that proves it.
+> 1. **Task result:** `done`, `done with trouble`, `gave up` or `stopped by a rule` (live walks only, with the reason), and the screenshot that proves it.
 > 2. **Expectations:** your 3 from before you started, each with `met`, `not met` or `not seen` and the screen that decided it.
 > 3. **Path:** the screens you saw, in order, one line each.
 > 4. **Obstacles:** for each: screen, what you expected, what happened, screenshot, `blocks` / `confuses` / `polish`. Or "nothing stopped me".

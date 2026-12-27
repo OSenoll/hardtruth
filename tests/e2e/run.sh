@@ -11,7 +11,7 @@ ko() { FAIL=$((FAIL+1)); echo "FAIL $1: $2"; }
 
 run() { # case fixture prompt
   work=$(mktemp -d); cp -R "$ROOT/tests/fixtures/$2/." "$work/"
-  (cd "$work" && claude -p --plugin-dir "$ROOT" --add-dir "$ROOT" --model "$MODEL" --permission-mode acceptEdits "$3" > "$OUT/$1.log" 2>&1)
+  (cd "$work" && claude -p --plugin-dir "$ROOT" --add-dir "$ROOT" --model "$MODEL" --permission-mode acceptEdits "$3" < /dev/null > "$OUT/$1.log" 2>&1)
   f=$(ls -t "$work"/.hardtruth/audits/*.md "$work"/.hardtruth/reports/*.md 2>/dev/null | head -n 1)
   if [ -n "$f" ]; then cp "$f" "$OUT/$1.md"; ok "$1 wrote a report"; else ko "$1 wrote a report" "none in $work/.hardtruth"; fi
   rm -rf "$work"
@@ -47,6 +47,7 @@ for c in $cases; do case "$c" in
     has personas-code "app mode" '^mode: app'
     has personas-code "expectations" '^## Expectations'
     hasnt personas-code "no question about the future" '^[0-9]+\. .*(would you|what would you need)'
+    hasnt personas-code "no rule stop in a code walk" 'stopped by a rule'
     has personas-code "no live walks" '^live: 0'
     has personas-code "score unknown" '^task_score: unknown'
     has personas-code "simulated tag" '\[simulated\]'
