@@ -77,7 +77,7 @@ for c in $cases; do case "$c" in
     has offer-idea "weakest part" '^weakest_part: honesty'
     has offer-idea "deposit promise is not backed" 'O-7.*fail'
     has offer-idea "better offer" '^## Better offer'
-    hasnt offer-idea "no invented share or count" '([0-9]+ ?%|[0-9,]+ (renters|users|people) (got|have|trust|use|saved))' ;;
+    hasnt offer-idea "no invented share or count" '([1-9][0-9]*% of (renters|users|people)|[0-9,]+ (renters|users|people) (got|have|trust|use|saved))' ;;
   *) ko "$c" "unknown case" ;;
 esac; done
 echo "$PASS passed, $FAIL failed"

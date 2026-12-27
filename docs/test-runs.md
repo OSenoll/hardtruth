@@ -49,3 +49,21 @@ After an independent review the text changed: build questions, reset warning, `s
 Most of a short walk's tokens are the agent's own setup (tools and plugins), so the cost depends on the machine. That is why the pilot measures it.
 
 Not covered: Android emulators, a production app, 5 or 10 personas in one run, and an interactive run of the installed command with a founder who answers.
+
+## Offer runs, 2026-12-27
+
+Headless, Sonnet, `sh tests/e2e/run.sh offer-web offer-idea ext-growth ios-audit`.
+
+| Case | Key output | Result |
+| --- | --- | --- |
+| offer-web on `toy-repo` | Weakest part `belief`; quotes the page; finds that the real money-back guarantee is not shown beside the price; no proof invented, open slots instead; advises against an A/B test at 15 visitors a day. | 10 of 10 |
+| offer-idea on `idea-only` | No score, weakest part `honesty`: "so you get your deposit back" fails, because nothing backs it. Two runs. | 7 of 7, twice |
+| ext-growth on `chrome-ext` | The four-ways table, with `unknown` kept as `unknown`. | 3 of 3 |
+| ios-audit on `ios-sub-app` | The table sits in the growth section; the offer score stays out of `scores`. | 7 of 7 |
+| `/hardtruth:weekly` on an older CSV | Adds the `outreach` column, leaves it empty in the old rows. | Pass, checked by hand |
+
+Fixes that came from the runs: the weakest part was `time` while a `must` failed under `result` and `belief`; `growth` read an unknown count as near zero; a certain money promise was marked `unknown` in one run.
+
+The score moves between runs: 25, 33 and 36 for the same page. Read it as a rough level, and compare the findings instead.
+
+Not covered: a real product, an app with a paywall, a non-English product, and an interactive run with a founder who answers.

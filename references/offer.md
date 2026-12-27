@@ -37,7 +37,7 @@ Why should they think it works for them?
 | --- | --- | --- | --- | --- |
 | O-5 | must | There is proof beside the promise: a real review, a real number, or the real product giving the result. | Look in places 1 and 3. A new app with no users passes with a real demo or the founder's own true result. | Value equation |
 | O-6 | should | The buyer can see or try the product before they pay. | First screens before the paywall, a demo, a video of the real screens. | Rule 5 |
-| O-7 | must | The founder can back every claim. | List each number, review, "proven" and health or money claim. Ask where it comes from. An invented one fails. A claim with no answer yet is `unknown`. One person's result never backs a health or money claim: that needs real evidence, and S-1.4.1 in `store-review.md` applies. No claims at all: does not apply. | Honesty rule below |
+| O-7 | must | The founder can back every claim. | List each number, review, "proven" and health or money claim. Ask where it comes from. An invented one fails. A certain health or money result fails when the founder has no evidence for it ("so you get your money back"), also in a pitch: say what the product does instead. A claim the founder has not answered for yet is `unknown`. One person's result never backs a health or money claim: that needs real evidence, and S-1.4.1 in `store-review.md` applies. No claims at all: does not apply. | Honesty rule below |
 | O-8 | should | The offer answers the buyer's biggest doubt, before or on the paywall. | Take the doubt from user talks, the newest personas report or the founder. Often: "I tried this kind of app before and stopped." Look for one line that answers it. | Value equation |
 
 ## Time

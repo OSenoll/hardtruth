@@ -192,6 +192,7 @@ rule "$O" "The score is \`unknown\` in idea mode"
 rule "$RF" "The offer score never enters \`score\` or \`scores\` of an audit."
 
 rule "$O" "An invented one fails."
+rule "$O" "A certain health or money result fails when the founder has no evidence for it"
 rule "$O" "A claim that O-7 marks \`fail\` or \`unknown\` is not a fact"
 rule "$O" "One person's result never backs a health or money claim"
 rule "$O" "No timer that starts again"
