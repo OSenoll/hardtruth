@@ -121,6 +121,9 @@ grep -q 'billingclient' "$ROOT/references/evidence.md" && ok evidence_android_bi
 grep -q -i 'chrome extension\|manifest.json' "$ROOT/references/evidence.md" && ok evidence_extension || ko evidence_extension missing
 grep -q '^## Full audit' "$RF" && ok report_full_audit_section || ko report_full_audit_section missing
 grep -q 'Language' "$ROOT/skills/phase/SKILL.md" 2>/dev/null && ok phase_language_rule || ko phase_language_rule missing
+want "$A" audit_mentions_personas '/hardtruth:personas'
+grep -q -E '^\| [0-9]+ \|.*personas' "$A" && ko audit_never_runs_personas "in the module table" || ok audit_never_runs_personas
+want "$ROOT/skills/interview/SKILL.md" interview_reads_personas 'Ask real users'
 
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" = 0 ]
