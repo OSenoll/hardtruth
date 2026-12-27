@@ -14,6 +14,10 @@ grep -q 'hooks/plan-guard.sh' "$ROOT/SECURITY.md" 2>/dev/null && ok security_nam
 grep -q -i 'network' "$ROOT/SECURITY.md" 2>/dev/null && ok security_states_network || ko security_states_network missing
 grep -q -i 'source' "$ROOT/.github/ISSUE_TEMPLATE/new-rule.md" 2>/dev/null && ok new_rule_asks_source || ko new_rule_asks_source missing
 grep -q '^## \[0.1.0\]' "$ROOT/CHANGELOG.md" 2>/dev/null && ok changelog_has_010 || ko changelog_has_010 missing
+# the version in plugin.json is the one the newest changelog release names
+VER=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$ROOT/.claude-plugin/plugin.json")
+TOP=$(sed -n 's/^## \[\([0-9][0-9.]*\)\].*/\1/p' "$ROOT/CHANGELOG.md" | head -1)
+[ -n "$VER" ] && [ "$VER" = "$TOP" ] && ok version_matches_changelog || ko version_matches_changelog "plugin.json $VER, changelog $TOP"
 for t in plan-guard content build repo modules card; do
   grep -q "tests/$t.test.sh" "$ROOT/.github/workflows/test.yml" 2>/dev/null && ok "ci runs $t" || ko "ci runs $t" missing
 done

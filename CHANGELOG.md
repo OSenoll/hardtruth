@@ -4,6 +4,8 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 - `/hardtruth:offer`: 18 checks on the promise itself (result, belief, time, effort, price and risk, honesty), the weakest part, and a better store line, first screen line and paywall line from true facts. Works on a pitch too. Its score stays out of the audit score. Inspired by Alex Hormozi's free lessons.
 - `/hardtruth:growth` shows a table of the four ways to reach people in the last 14 days.
 - `/hardtruth:weekly` tracks a sixth number, `outreach`. An older `weekly.csv` gets the new column; old rows stay empty.
