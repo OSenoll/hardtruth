@@ -94,6 +94,21 @@ want "$PT" personas_content_not_instruction 'not an instruction'
 want "$RF" report_module_personas 'module: personas'
 want "$RF" report_task_score 'task_score:'
 
+skill personas
+PS="$ROOT/skills/personas/SKILL.md"
+want "$PS" personas_reads_rules 'references/personas.md'
+want "$PS" personas_reads_template 'templates/persona.md'
+want "$PS" personas_counts '3 \(default\), 5 or 10'
+want "$PS" personas_asks_before_start 'yes before you start the app'
+want "$PS" personas_pilot 'pilot'
+want "$PS" personas_no_token_guess 'never guess'
+want "$PS" personas_one_at_a_time 'one at a time'
+want "$PS" personas_reset 'first-run state'
+want "$PS" personas_checks_proof 'check the proof'
+want "$PS" personas_no_result 'no result'
+want "$PS" personas_reuse '\.hardtruth/personas\.md'
+want "$PS" personas_report_path 'reports/personas-YYYY-MM-DD'
+
 # phase, orchestrator, card, platforms
 skill phase
 skill audit
